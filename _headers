@@ -10,3 +10,9 @@
   Cache-Control: no-cache
 /toby/studio.html
   Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/assets/*
+  Cache-Control: public, max-age=86400
