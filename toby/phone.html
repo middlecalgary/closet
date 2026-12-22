@@ -15,17 +15,17 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#f2f0ec;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f3ece1;-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box}
 button{font-family:Inter,system-ui,sans-serif;color:#161616;touch-action:manipulation;transition:transform .15s ease, background-color .15s ease, border-color .15s ease, opacity .15s ease}
 button:disabled{opacity:.45}
 button:not(:disabled):active{transform:scale(.97)}
 input,select{color:#161616;font-size:16px}
-input:focus,select:focus{border-color:#d6420e !important;box-shadow:0 0 0 3px rgba(214,66,14,.18);outline:none}
-input[type=range]{accent-color:#d6420e}
-button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offset:2px}
+input:focus,select:focus{border-color:#1747ff !important;box-shadow:0 0 0 3px rgba(23,71,255,.18);outline:none}
+input[type=range]{accent-color:#1747ff}
+button:focus-visible,input:focus-visible{outline:2px solid #1747ff;outline-offset:2px}
 @keyframes drop{0%{opacity:0;transform:translateY(-36px)}65%{opacity:1;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}
 @keyframes rise{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
 @keyframes sheet{0%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:translateY(0)}}
@@ -34,28 +34,25 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
 @media (prefers-reduced-motion: reduce){.m,.r{transition:none !important;animation:none !important}}
 </style>
 </helmet>
-<div style="position: relative; min-height: 844px; background: #f2f0ec; color: #161616; font-family: Inter, system-ui, sans-serif; padding-bottom: 104px">
+<div style="position: relative; min-height: 844px; background: #f3ece1; color: #161616; font-family: Inter, system-ui, sans-serif; padding-bottom: 104px">
 <div style="max-width: 480px; margin: 0 auto">
 
-  <header style="position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 8px 0 18px; border-radius: 0 0 24px 24px; background: #14151a; color: #f4f2ee; box-shadow: 0 10px 28px rgba(20,16,12,.25)">
-    <div style="display: flex; align-items: center; gap: 10px">
-      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 11.5V10c0-1.4 1.2-2 2.2-2.6A3 3 0 1 0 11 5.2" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/><path d="M14 11.5 3.5 19.2a1.2 1.2 0 0 0 .7 2.2h19.6a1.2 1.2 0 0 0 .7-2.2z" fill="none" stroke="#ff8a4d" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      <h1 style="margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase">doppeldum</h1>
-    </div>
-    <button type="button" aria-label="{{ addLabel }}" onClick="{{ addGo }}" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 0; background: {{ addBg }}; color: {{ addFg }}; cursor: pointer">
+  <header style="position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 12px 0 16px; background: #f3ece1; border-bottom: 1px solid #161616">
+    <h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.045em">doppeldum</h1>
+    <button type="button" aria-label="{{ addLabel }}" onClick="{{ addGo }}" style="display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border: 1px solid #161616; background: {{ addBg }}; color: {{ addFg }}; cursor: pointer">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="{{ addIcon }}"/></svg>
     </button>
   </header>
 
   <div aria-live="polite" style="position: fixed; left: 0; right: 0; top: 70px; display: flex; justify-content: center; padding: 0 14px; pointer-events: none; z-index: 60">
     <sc-if value="{{ hasMessage }}" hint-placeholder-val="{{ false }}">
-      <div class="r" style="max-width: 360px; padding: 12px 20px; border-radius: 999px; background: #14151a; color: #ffffff; font-size: 14px; text-align: center; box-shadow: 0 16px 40px rgba(20,16,12,.3); animation: rise .25s ease both">{{ message }}</div>
+      <div class="r" style="max-width: 360px; padding: 12px 20px; border-radius: 0; background: #14151a; color: #ffffff; font-size: 14px; text-align: center; box-shadow: none; animation: rise .25s ease both">{{ message }}</div>
     </sc-if>
   </div>
 
   <sc-if value="{{ isCloset }}" hint-placeholder-val="{{ true }}">
     <div>
-      <section aria-label="Outfit on the mannequin" style="position: sticky; top: 60px; z-index: 20; display: flex; gap: 10px; margin: 10px 12px 0; padding: 10px; border-radius: 26px; background: radial-gradient(ellipse at 30% 30%, #ffffff 0%, #ebe7df 100%); box-shadow: 0 16px 40px rgba(70,50,30,.16), inset 0 0 0 1px rgba(255,255,255,.9)">
+      <section aria-label="Outfit on the mannequin" style="position: sticky; top: 60px; z-index: 20; display: flex; gap: 10px; margin: 10px 12px 0; padding: 10px; border-radius: 0; background: #f3ece1; border: 1px solid #161616; box-shadow: none">
         <div role="img" aria-label="{{ outfitLabel }}" style="position: relative; flex: 0 0 auto; width: {{ bm.w }}px; height: {{ bm.h }}px; margin-top: 4px">
           <div aria-hidden="true" style="position: absolute; left: 50%; bottom: -8px; width: 90%; height: 20px; transform: translateX(-50%); background: radial-gradient(ellipse at 50% 50%, rgba(40,28,16,.36), rgba(40,28,16,0) 70%)"></div>
           <div style="position: absolute; left: 0; top: 0; width: {{ bm.w }}px; height: {{ bm.h }}px; display: {{ bm.imgs }}">
@@ -68,21 +65,21 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
         <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 5px">
           <div role="group" aria-label="Weather" style="display: flex; gap: 4px">
             <sc-for list="{{ weathers }}" as="w" hint-placeholder-count="3">
-              <button type="button" aria-pressed="{{ w.pressed }}" onClick="{{ w.pick }}" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; border-radius: 12px; border: 1px solid {{ w.border }}; background: {{ w.bg }}; font-size: 13px; font-weight: 500; cursor: pointer">{{ w.label }}</button>
+              <button type="button" aria-pressed="{{ w.pressed }}" onClick="{{ w.pick }}" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; border-radius: 0; border: 1px solid {{ w.border }}; background: {{ w.bg }}; font-size: 13px; font-weight: 500; cursor: pointer">{{ w.label }}</button>
             </sc-for>
           </div>
           <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px">
             <sc-for list="{{ slots }}" as="slot" hint-placeholder-count="5">
-              <button type="button" aria-label="{{ slot.aria }}" onClick="{{ slot.off }}" style="display: flex; flex-direction: column; justify-content: center; min-width: 0; min-height: 44px; padding: 0 9px; border-radius: 12px; border: 1px solid {{ slot.border }}; background: {{ slot.bg }}; text-align: left; cursor: pointer">
+              <button type="button" aria-label="{{ slot.aria }}" onClick="{{ slot.off }}" style="display: flex; flex-direction: column; justify-content: center; min-width: 0; min-height: 44px; padding: 0 9px; border-radius: 0; border: 1px solid {{ slot.border }}; background: {{ slot.bg }}; text-align: left; cursor: pointer">
                 <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6f6a62">{{ slot.label }}</span>
                 <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 600; color: {{ slot.fg }}">{{ slot.short }}</span>
               </button>
             </sc-for>
-            <button type="button" onClick="{{ clear }}" style="min-height: 44px; padding: 0 9px; border-radius: 12px; border: 1px dashed #bdb7ad; background: transparent; font-size: 12px; font-weight: 600; color: #3f3f3f; cursor: pointer">Take all off</button>
+            <button type="button" onClick="{{ clear }}" style="min-height: 44px; padding: 0 9px; border-radius: 0; border: 1px solid #161616; background: transparent; font-size: 12px; font-weight: 600; color: #3f3f3f; cursor: pointer">Take all off</button>
           </div>
           <div style="display: flex; gap: 5px">
-            <button type="button" aria-label="What should I wear?" onClick="{{ suggest }}" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 8px; border-radius: 999px; border: 1px solid #161616; background: #161616; color: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer">Suggest</button>
-            <button type="button" aria-label="Shuffle for a random outfit idea" onClick="{{ shuffle }}" style="flex: 0 0 56px; min-height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid #d6420e; background: #fff0e8; color: #9a2f08; cursor: pointer">
+            <button type="button" aria-label="What should I wear?" onClick="{{ suggest }}" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 8px; border: 1px solid #161616; background: #161616; color: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer">Suggest</button>
+            <button type="button" aria-label="Shuffle for a random outfit idea" onClick="{{ shuffle }}" style="flex: 0 0 56px; min-height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 0; border: 1px solid #1747ff; background: #1747ff; color: #ffffff; cursor: pointer">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></svg>
             </button>
           </div>
@@ -91,7 +88,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
 
       <div role="group" aria-label="What to browse" style="display: flex; gap: 6px; margin: 14px 12px 4px">
         <sc-for list="{{ panes }}" as="p" hint-placeholder-count="3">
-          <button type="button" aria-pressed="{{ p.pressed }}" onClick="{{ p.go }}" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 6px; border-radius: 999px; border: 1px solid {{ p.border }}; background: {{ p.bg }}; color: {{ p.fg }}; font-size: 14px; font-weight: 600; cursor: pointer">{{ p.label }}</button>
+          <button type="button" aria-pressed="{{ p.pressed }}" onClick="{{ p.go }}" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 6px; border-radius: 0; border: 1px solid {{ p.border }}; background: {{ p.bg }}; color: {{ p.fg }}; font-size: 14px; font-weight: 600; cursor: pointer">{{ p.label }}</button>
         </sc-for>
       </div>
 
@@ -100,7 +97,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
           <p style="margin: 6px 16px 0; font-size: 13px; color: #5f5f5f">Swipe along the rail. Tap a piece to turn it, tap again to wear it.</p>
           <div class="scroll-x" style="overflow-x: auto; overflow-y: hidden">
             <div style="position: relative; width: {{ rail.width }}px; height: {{ rail.height }}px">
-              <div aria-hidden="true" style="position: absolute; left: 8px; right: 8px; top: 14px; height: 6px; border-radius: 3px; background: linear-gradient(180deg, #f7f8fa, #a7acb4 50%, #6b7078); box-shadow: 0 7px 10px rgba(0,0,0,0.15)"></div>
+              <div aria-hidden="true" style="position: absolute; left: 8px; right: 8px; top: 14px; height: 8px; background: #1d1d1d; box-shadow: none"></div>
               <div style="display: flex; justify-content: flex-start; height: 100%; padding: 0 30px">
                 <sc-for list="{{ rail.items }}" as="it" hint-placeholder-count="5">
                   <button type="button" aria-label="{{ it.label }}" aria-pressed="{{ it.pressed }}" onPointerDown="{{ it.down }}" onMouseEnter="{{ it.open }}" onFocus="{{ it.open }}" onClick="{{ it.press }}" style="position: relative; flex: 0 0 100px; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; z-index: {{ it.z }}">
@@ -115,13 +112,13 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
                         </span>
                       </span>
                     </span>
-                    <span style="position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); white-space: nowrap; padding: 4px 11px; border-radius: 7px 12px 12px 7px; border: 1px solid {{ it.tagBorder }}; background: {{ it.tagBg }}; color: {{ it.tagFg }}; font-size: 12px; font-weight: 600"><span aria-hidden="true" style="display: inline-block; width: 5px; height: 5px; margin-right: 6px; border-radius: 50%; background: #f1efeb; opacity: 0.7; vertical-align: middle"></span>{{ it.tag }}</span>
+                    <span style="position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); white-space: nowrap; padding: 4px 11px; border-radius: 0; border: 1px solid {{ it.tagBorder }}; background: {{ it.tagBg }}; color: {{ it.tagFg }}; font-size: 12px; font-weight: 600"><span aria-hidden="true" style="display: inline-block; width: 5px; height: 5px; margin-right: 6px; border-radius: 0; background: #f1efeb; opacity: 0.7; vertical-align: middle"></span>{{ it.tag }}</span>
                   </button>
                 </sc-for>
               </div>
             </div>
           </div>
-          <div style="min-height: 22px; padding: 0 16px; text-align: center; font-size: 14px; font-weight: 600">{{ rail.caption }}</div>
+          <div style="min-height: 26px; padding: 0 16px; text-align: center; font-size: 16px; font-weight: 500; color: #1747ff"><span style="border-bottom: 2px solid #1747ff; padding-bottom: 2px">{{ rail.caption }}</span></div>
         </section>
       </sc-for>
 
@@ -129,12 +126,12 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
         <div style="padding: 8px 12px 0">
           <sc-for list="{{ shelves }}" as="shelf" hint-placeholder-count="2">
             <section aria-label="{{ shelf.title }}">
-              <h2 style="margin: 10px 4px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6f6a62">{{ shelf.title }}</h2>
+              <h2 style="display: flex; align-items: center; gap: 12px; margin: 14px 4px 8px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">{{ shelf.title }}<span aria-hidden="true" style="flex: 1; height: 1px; background: #161616"></span></h2>
               <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px">
                 <sc-for list="{{ shelf.items }}" as="a" hint-placeholder-count="1">
-                  <button type="button" aria-label="{{ a.label }}" aria-pressed="{{ a.pressed }}" onClick="{{ a.press }}" style="display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 138px; padding: 10px 6px 8px; border-radius: 18px; border: 1px solid {{ a.border }}; background: #ffffff; box-shadow: 0 10px 26px rgba(70,50,30,.10); cursor: pointer">
+                  <button type="button" aria-label="{{ a.label }}" aria-pressed="{{ a.pressed }}" onClick="{{ a.press }}" style="display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 138px; padding: 10px 6px 8px; border-radius: 0; border: 1px solid {{ a.border }}; background: #faf6ef; box-shadow: none; cursor: pointer">
                     <span style="display: flex; align-items: center; justify-content: center; height: 82px"><img alt="" src="{{ a.front }}" style="max-width: 92px; max-height: 82px; filter: {{ a.shade }}"></span>
-                    <span style="max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 10px; border-radius: 999px; border: 1px solid {{ a.tagBorder }}; background: {{ a.tagBg }}; color: {{ a.tagFg }}; font-size: 12px; font-weight: 600">{{ a.name }}</span>
+                    <span style="max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 10px; border-radius: 0; border: 1px solid {{ a.tagBorder }}; background: {{ a.tagBg }}; color: {{ a.tagFg }}; font-size: 12px; font-weight: 600">{{ a.name }}</span>
                   </button>
                 </sc-for>
               </div>
@@ -144,31 +141,31 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
       </sc-if>
 
       <sc-if value="{{ sheet.has }}" hint-placeholder-val="{{ false }}">
-        <div class="r" style="display: flex; align-items: center; gap: 8px; margin: 6px 12px 0; padding: 8px 8px 8px 16px; border-radius: 22px; background: #ffffff; box-shadow: 0 12px 30px rgba(70,50,30,.12); animation: rise .25s ease both">
+        <div class="r" style="display: flex; align-items: center; gap: 8px; margin: 6px 12px 0; padding: 8px 8px 8px 16px; border-radius: 0; background: #faf6ef; box-shadow: none; animation: rise .25s ease both">
           <span style="flex: 1 1 0; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.25">{{ sheet.title }}</span>
-          <button type="button" onClick="{{ sheet.wear }}" style="flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #161616; background: #161616; color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer">{{ sheet.wearText }}</button>
-          <button type="button" onClick="{{ sheet.wash }}" style="flex: 0 0 auto; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #d9d5cf; background: #ffffff; font-size: 14px; cursor: pointer">{{ sheet.washText }}</button>
+          <button type="button" onClick="{{ sheet.wear }}" style="flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 0; border: 1px solid #161616; background: #161616; color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer">{{ sheet.wearText }}</button>
+          <button type="button" onClick="{{ sheet.wash }}" style="flex: 0 0 auto; min-height: 44px; padding: 0 14px; border-radius: 0; border: 1px solid #161616; background: #faf6ef; font-size: 14px; cursor: pointer">{{ sheet.washText }}</button>
         </div>
       </sc-if>
 
       <sc-if value="{{ hasStale }}" hint-placeholder-val="{{ true }}">
-        <div style="margin: 14px 12px 0; padding: 12px; border-radius: 20px; background: #ffffff; box-shadow: 0 12px 30px rgba(70,50,30,.10)">
+        <div style="margin: 14px 12px 0; padding: 12px; border-radius: 0; background: #faf6ef; box-shadow: none">
           <div style="margin-bottom: 8px; font-size: 13px; font-weight: 600">Not worn in a month</div>
           <div class="scroll-x" style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px">
             <sc-for list="{{ stale }}" as="s" hint-placeholder-count="3">
-              <button type="button" onClick="{{ s.wear }}" style="flex: 0 0 auto; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #d9d5cf; background: #ffffff; font-size: 13px; white-space: nowrap; cursor: pointer">#{{ s.num }} {{ s.name }} · {{ s.days }} days</button>
+              <button type="button" onClick="{{ s.wear }}" style="flex: 0 0 auto; min-height: 44px; padding: 0 14px; border-radius: 0; border: 1px solid #161616; background: #faf6ef; font-size: 13px; white-space: nowrap; cursor: pointer">#{{ s.num }} {{ s.name }} · {{ s.days }} days</button>
             </sc-for>
           </div>
         </div>
       </sc-if>
 
-      <div style="display: flex; flex-direction: column; gap: 8px; margin: 14px 12px 0; padding: 12px; border-radius: 20px; background: #ffffff; box-shadow: 0 12px 30px rgba(70,50,30,.10)">
+      <div style="display: flex; flex-direction: column; gap: 8px; margin: 14px 12px 0; padding: 12px; border-radius: 0; background: #faf6ef; box-shadow: none">
         <div style="display: flex; gap: 8px">
-          <input type="text" aria-label="Name for this outfit" placeholder="Name this outfit" value="{{ draft }}" onChange="{{ setDraft }}" style="flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid #d9d5cf; border-radius: 14px; font-family: Inter, system-ui, sans-serif">
-          <button type="button" onClick="{{ save }}" style="flex: 0 0 auto; min-height: 48px; padding: 0 20px; border: 1px solid #161616; border-radius: 14px; background: #161616; color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer">Save</button>
+          <input type="text" aria-label="Name for this outfit" placeholder="Name this outfit" value="{{ draft }}" onChange="{{ setDraft }}" style="flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid #161616; border-radius: 0; font-family: Inter, system-ui, sans-serif">
+          <button type="button" onClick="{{ save }}" style="flex: 0 0 auto; min-height: 48px; padding: 0 20px; border: 1px solid #161616; border-radius: 0; background: #161616; color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer">Save</button>
         </div>
         <div style="display: flex; gap: 8px">
-          <button type="button" onClick="{{ wore }}" style="flex: 1 1 0; min-height: 48px; border: 1px solid #d9d5cf; border-radius: 14px; background: #ffffff; font-size: 14px; font-weight: 500; cursor: pointer">Wore it today</button>
+          <button type="button" onClick="{{ wore }}" style="flex: 1 1 0; min-height: 48px; border: 1px solid #161616; border-radius: 0; background: #faf6ef; font-size: 14px; font-weight: 500; cursor: pointer">Wore it today</button>
         </div>
       </div>
     </div>
@@ -181,7 +178,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
         <p style="margin: 0 4px 10px; font-size: 14px; color: #5f5f5f">{{ planHint }}</p>
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
           <sc-for list="{{ week }}" as="d" hint-placeholder-count="7">
-            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px 8px; border-radius: 22px; background: #ffffff; box-shadow: 0 10px 26px rgba(70,50,30,.10); border: 1px solid {{ d.border }}">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px 8px; border-radius: 0; background: #faf6ef; box-shadow: none; border: 1px solid {{ d.border }}">
               <div style="font-size: 13px; font-weight: 600">{{ d.title }}</div>
               <div aria-hidden="true" style="position: relative; width: {{ bd.w }}px; height: {{ bd.h }}px">
                 <div style="position: absolute; left: 0; top: 0; width: {{ bd.w }}px; height: {{ bd.h }}px; display: {{ bd.imgs }}">
@@ -193,7 +190,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
               </div>
               <div style="font-size: 13px; text-align: center; min-height: 18px">{{ d.name }}</div>
               <div style="font-size: 12px; text-align: center; min-height: 16px; color: #a23b00">{{ d.warning }}</div>
-              <button type="button" aria-label="{{ d.actionLabel }}" onClick="{{ d.act }}" disabled="{{ d.idle }}" style="width: 100%; min-height: 44px; border-radius: 14px; border: 1px solid #d9d5cf; background: #ffffff; font-size: 13px; cursor: pointer">{{ d.action }}</button>
+              <button type="button" aria-label="{{ d.actionLabel }}" onClick="{{ d.act }}" disabled="{{ d.idle }}" style="width: 100%; min-height: 44px; border-radius: 0; border: 1px solid #161616; background: #faf6ef; font-size: 13px; cursor: pointer">{{ d.action }}</button>
             </div>
           </sc-for>
         </div>
@@ -206,7 +203,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
         </sc-if>
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
           <sc-for list="{{ saved }}" as="o" hint-placeholder-count="2">
-            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px 8px; border-radius: 22px; background: #ffffff; box-shadow: 0 10px 26px rgba(70,50,30,.10); border: 2px solid {{ o.border }}">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px 8px; border-radius: 0; background: #faf6ef; box-shadow: none; border: 2px solid {{ o.border }}">
               <div aria-hidden="true" style="position: relative; width: {{ bs.w }}px; height: {{ bs.h }}px">
                 <div style="position: absolute; left: 0; top: 0; width: {{ bs.w }}px; height: {{ bs.h }}px; display: {{ bs.imgs }}">
                   <sc-for list="{{ o.layers }}" as="l" hint-placeholder-count="4">
@@ -219,10 +216,10 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
               <div style="font-size: 12px; color: #5f5f5f; text-align: center">Hangers {{ o.numbers }}</div>
               <div style="font-size: 12px; min-height: 16px; color: #a23b00; text-align: center">{{ o.warning }}</div>
               <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%">
-                <button type="button" onClick="{{ o.plan }}" style="min-height: 44px; padding: 0 4px; border-radius: 12px; border: 1px solid #161616; background: {{ o.planBg }}; color: {{ o.planFg }}; font-size: 13px; cursor: pointer">{{ o.planText }}</button>
-                <button type="button" onClick="{{ o.wear }}" style="min-height: 44px; padding: 0 4px; border-radius: 12px; border: 1px solid #d9d5cf; background: #ffffff; font-size: 13px; cursor: pointer">Try on</button>
-                <button type="button" onClick="{{ o.compare }}" style="min-height: 44px; padding: 0 4px; border-radius: 12px; border: 1px solid #d9d5cf; background: #ffffff; font-size: 13px; cursor: pointer">{{ o.compareText }}</button>
-                <button type="button" onClick="{{ o.remove }}" style="min-height: 44px; padding: 0 4px; border-radius: 12px; border: 1px solid #d9d5cf; background: #ffffff; font-size: 13px; cursor: pointer">Delete</button>
+                <button type="button" onClick="{{ o.plan }}" style="min-height: 44px; padding: 0 4px; border-radius: 0; border: 1px solid #161616; background: {{ o.planBg }}; color: {{ o.planFg }}; font-size: 13px; cursor: pointer">{{ o.planText }}</button>
+                <button type="button" onClick="{{ o.wear }}" style="min-height: 44px; padding: 0 4px; border-radius: 0; border: 1px solid #161616; background: #faf6ef; font-size: 13px; cursor: pointer">Try on</button>
+                <button type="button" onClick="{{ o.compare }}" style="min-height: 44px; padding: 0 4px; border-radius: 0; border: 1px solid #161616; background: #faf6ef; font-size: 13px; cursor: pointer">{{ o.compareText }}</button>
+                <button type="button" onClick="{{ o.remove }}" style="min-height: 44px; padding: 0 4px; border-radius: 0; border: 1px solid #161616; background: #faf6ef; font-size: 13px; cursor: pointer">Delete</button>
               </div>
             </div>
           </sc-for>
@@ -230,7 +227,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
       </section>
 
       <sc-if value="{{ comparing }}" hint-placeholder-val="{{ false }}">
-        <section aria-label="Which one" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 10px; border-radius: 22px; background: #ffffff; box-shadow: 0 12px 30px rgba(70,50,30,.10)">
+        <section aria-label="Which one" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 10px; border-radius: 0; background: #faf6ef; box-shadow: none">
           <h2 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em">Which one?</h2>
           <div style="display: flex; justify-content: center; gap: 12px">
             <sc-for list="{{ pair }}" as="p" hint-placeholder-count="2">
@@ -247,7 +244,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
               </figure>
             </sc-for>
           </div>
-          <button type="button" onClick="{{ share }}" style="min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid #161616; background: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer">Ask a friend</button>
+          <button type="button" onClick="{{ share }}" style="min-height: 48px; padding: 0 24px; border-radius: 0; border: 1px solid #161616; background: #faf6ef; font-size: 14px; font-weight: 600; cursor: pointer">Ask a friend</button>
         </section>
       </sc-if>
     </div>
@@ -259,7 +256,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
       <p style="margin: 0 4px 12px; font-size: 14px; line-height: 1.4; color: #5f5f5f">Label your real hangers 1 to 50. Tap one to see what lives there. {{ hangerCount }}</p>
       <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
         <sc-for list="{{ tiles }}" as="h" hint-placeholder-count="20">
-          <button type="button" aria-label="{{ h.label }}" onClick="{{ h.pick }}" style="display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 132px; padding: 6px 3px; border-radius: 16px; box-shadow: 0 6px 16px rgba(70,50,30,.07); border: 2px solid {{ h.border }}; background: {{ h.bg }}; cursor: pointer">
+          <button type="button" aria-label="{{ h.label }}" onClick="{{ h.pick }}" style="display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 132px; padding: 6px 3px; border-radius: 0; box-shadow: none; border: 2px solid {{ h.border }}; background: {{ h.bg }}; cursor: pointer">
             <span style="max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600">{{ h.head }}</span>
             <sc-if value="{{ h.filled }}" hint-placeholder-val="{{ false }}">
               <img alt="" src="{{ h.img }}" style="width: 50px; height: 75px; opacity: {{ h.fade }}">
@@ -272,15 +269,15 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
     </div>
     <sc-if value="{{ noSpot }}" hint-placeholder-val="{{ true }}"><span></span></sc-if>
     <sc-if value="{{ hasSpot }}" hint-placeholder-val="{{ false }}">
-      <aside aria-label="Selected hanger" class="r" style="position: fixed; left: 0; right: 0; bottom: 88px; z-index: 40; width: min(420px, calc(100% - 16px)); margin: 0 auto; max-height: 64%; overflow-y: auto; padding: 14px 16px 16px; border-radius: 26px; background: #ffffff; box-shadow: 0 -4px 50px rgba(20,16,12,.28); animation: sheet .28s ease both">
+      <aside aria-label="Selected hanger" class="r" style="position: fixed; left: 0; right: 0; bottom: 88px; z-index: 40; width: min(420px, calc(100% - 16px)); margin: 0 auto; max-height: 64%; overflow-y: auto; padding: 14px 16px 16px; border-radius: 0; background: #faf6ef; box-shadow: none; animation: sheet .28s ease both">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px">
           <h3 style="margin: 0; font-size: 18px; font-weight: 700">Hanger #{{ spot.num }}</h3>
-          <button type="button" aria-label="Close" onClick="{{ closeSpot }}" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #d9d5cf; background: #ffffff; cursor: pointer">
+          <button type="button" aria-label="Close" onClick="{{ closeSpot }}" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 0; border: 1px solid #161616; background: #faf6ef; cursor: pointer">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </button>
         </div>
         <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #5f5f5f">Hanger name
-          <input type="text" placeholder="For example: Work shirts" value="{{ spot.name }}" onChange="{{ spot.rename }}" style="min-height: 48px; padding: 0 12px; border: 1px solid #d9d5cf; border-radius: 14px; font-family: Inter, system-ui, sans-serif">
+          <input type="text" placeholder="For example: Work shirts" value="{{ spot.name }}" onChange="{{ spot.rename }}" style="min-height: 48px; padding: 0 12px; border: 1px solid #161616; border-radius: 0; font-family: Inter, system-ui, sans-serif">
         </label>
         <p style="margin: 8px 0 0; font-size: 13px; color: #5f5f5f">{{ spot.note }}</p>
         <sc-if value="{{ hasPick }}" hint-placeholder-val="{{ false }}">
@@ -288,17 +285,17 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
             <img alt="{{ picked.shownName }}" src="{{ picked.front }}" style="flex: 0 0 auto; width: 96px; height: 144px">
             <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px">
               <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #5f5f5f">Piece name
-                <input type="text" value="{{ picked.name }}" onChange="{{ picked.rename }}" style="min-width: 0; min-height: 48px; padding: 0 12px; border: 1px solid #d9d5cf; border-radius: 14px; font-family: Inter, system-ui, sans-serif">
+                <input type="text" value="{{ picked.name }}" onChange="{{ picked.rename }}" style="min-width: 0; min-height: 48px; padding: 0 12px; border: 1px solid #161616; border-radius: 0; font-family: Inter, system-ui, sans-serif">
               </label>
               <p style="margin: 0; font-size: 13px; color: #5f5f5f">{{ picked.facts }}</p>
               <p style="margin: 0; font-size: 13px; color: #5f5f5f">{{ picked.history }}</p>
             </div>
           </div>
           <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px">
-            <button type="button" onClick="{{ picked.wear }}" style="min-height: 48px; border-radius: 14px; border: 1px solid #161616; background: #161616; color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer">Try on</button>
-            <button type="button" onClick="{{ picked.move }}" style="min-height: 48px; padding: 0 4px; border-radius: 14px; border: 1px solid #d9d5cf; background: #ffffff; font-size: 14px; cursor: pointer">{{ picked.moveText }}</button>
-            <button type="button" onClick="{{ picked.laundry }}" style="min-height: 48px; padding: 0 4px; border-radius: 14px; border: 1px solid #d9d5cf; background: #ffffff; font-size: 14px; cursor: pointer">{{ picked.laundryText }}</button>
-            <button type="button" onClick="{{ picked.remove }}" style="min-height: 48px; padding: 0 4px; border-radius: 14px; border: 1px solid #d9d5cf; background: #ffffff; color: #a23b00; font-size: 14px; cursor: pointer">{{ picked.removeText }}</button>
+            <button type="button" onClick="{{ picked.wear }}" style="min-height: 48px; border-radius: 0; border: 1px solid #161616; background: #161616; color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer">Try on</button>
+            <button type="button" onClick="{{ picked.move }}" style="min-height: 48px; padding: 0 4px; border-radius: 0; border: 1px solid #161616; background: #faf6ef; font-size: 14px; cursor: pointer">{{ picked.moveText }}</button>
+            <button type="button" onClick="{{ picked.laundry }}" style="min-height: 48px; padding: 0 4px; border-radius: 0; border: 1px solid #161616; background: #faf6ef; font-size: 14px; cursor: pointer">{{ picked.laundryText }}</button>
+            <button type="button" onClick="{{ picked.remove }}" style="min-height: 48px; padding: 0 4px; border-radius: 0; border: 1px solid #161616; background: #faf6ef; color: #a23b00; font-size: 14px; cursor: pointer">{{ picked.removeText }}</button>
           </div>
         </sc-if>
       </aside>
@@ -313,16 +310,16 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
       </sc-if>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
         <sc-for list="{{ washing }}" as="p" hint-placeholder-count="2">
-          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px 10px; border-radius: 22px; background: #ffffff; box-shadow: 0 10px 26px rgba(70,50,30,.10); border: 1px solid #ebe7e0">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px 10px; border-radius: 0; background: #faf6ef; box-shadow: none; border: 1px solid #ebe7e0">
             <img alt="" src="{{ p.front }}" style="width: 100px; height: 150px">
             <div style="font-size: 14px; font-weight: 600; text-align: center">{{ p.name }}</div>
             <div style="min-height: 16px; font-size: 12px; color: #5f5f5f; text-align: center">{{ p.spot }}</div>
-            <button type="button" onClick="{{ p.back }}" style="width: 100%; min-height: 44px; border-radius: 14px; border: 1px solid #161616; background: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer">Back on #{{ p.num }}</button>
+            <button type="button" onClick="{{ p.back }}" style="width: 100%; min-height: 44px; border-radius: 0; border: 1px solid #161616; background: #faf6ef; font-size: 13px; font-weight: 600; cursor: pointer">Back on #{{ p.num }}</button>
           </div>
         </sc-for>
       </div>
       <sc-if value="{{ hasLaundry }}" hint-placeholder-val="{{ true }}">
-        <button type="button" onClick="{{ allClean }}" style="width: 100%; margin-top: 12px; min-height: 52px; border-radius: 999px; border: 1px solid #161616; background: #161616; color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer">Everything is back</button>
+        <button type="button" onClick="{{ allClean }}" style="width: 100%; margin-top: 12px; min-height: 52px; border-radius: 0; border: 1px solid #161616; background: #161616; color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer">Everything is back</button>
       </sc-if>
     </section>
   </sc-if>
@@ -342,40 +339,40 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
         </div>
         <canvas data-fig="size" style="display: {{ bm.cv }}; position: absolute; left: 0; top: 0; width: {{ bm.w }}px; height: {{ bm.h }}px"></canvas>
       </div>
-      <div style="align-self: stretch; display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; border-radius: 22px; background: #ffffff; box-shadow: 0 12px 30px rgba(70,50,30,.10)">
+      <div style="align-self: stretch; display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; border-radius: 0; background: #faf6ef; box-shadow: none">
         <sc-for list="{{ sliders }}" as="sl" hint-placeholder-count="6">
           <label style="display: flex; flex-direction: column; gap: 0; font-size: 14px; font-weight: 500">
             <span style="display: flex; justify-content: space-between"><span>{{ sl.label }}</span><output>{{ sl.text }}</output></span>
             <input type="range" min="{{ sl.min }}" max="{{ sl.max }}" step="1" value="{{ sl.value }}" onChange="{{ sl.set }}" style="width: 100%; height: 44px; margin: 0">
           </label>
         </sc-for>
-        <button type="button" onClick="{{ sizeReset }}" style="min-height: 48px; border-radius: 999px; border: 1px solid #d9d5cf; background: #ffffff; font-size: 14px; cursor: pointer">Back to the standard mannequin</button>
+        <button type="button" onClick="{{ sizeReset }}" style="min-height: 48px; border-radius: 0; border: 1px solid #161616; background: #faf6ef; font-size: 14px; cursor: pointer">Back to the standard mannequin</button>
       </div>
       <p style="margin: 0; font-size: 13px; line-height: 1.4; color: #5f5f5f">The clothes stretch with the body, so this shows your proportions. It does not show whether a piece is loose or tight on you. Dress the mannequin in the Closet tab to see it here.</p>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 6px; font-size: 12px; color: #5f5f5f; text-align: center">
         <span>Your pieces and outfits are saved in this browser only.</span>
-        <button type="button" onClick="{{ reset }}" style="min-height: 44px; padding: 0 18px; border: 1px solid #d9d5cf; border-radius: 999px; background: #ffffff; font-size: 13px; cursor: pointer">Reset preview</button>
+        <button type="button" onClick="{{ reset }}" style="min-height: 44px; padding: 0 18px; border: 1px solid #161616; border-radius: 0; background: #faf6ef; font-size: 13px; cursor: pointer">Reset preview</button>
       </div>
     </section>
   </sc-if>
 
   <sc-if value="{{ isAdd }}" hint-placeholder-val="{{ false }}">
-    <section aria-label="Add a piece" style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 14px 12px 0; padding: 20px 16px; border-radius: 26px; background: #ffffff; box-shadow: 0 12px 30px rgba(70,50,30,.10)">
+    <section aria-label="Add a piece" style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 14px 12px 0; padding: 20px 16px; border-radius: 0; background: #faf6ef; box-shadow: none">
       <h2 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; text-align: center">Add a piece from one photo</h2>
       <p style="margin: 0; font-size: 14px; line-height: 1.4; color: #5f5f5f; text-align: center">The finished product would take your photo, remove the background and guess the type and colour for you to confirm. That is not built yet, so this preview uses a sample photo.</p>
       <sc-if value="{{ canAdd }}" hint-placeholder-val="{{ true }}">
         <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%">
           <sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ true }}">
-            <button type="button" onClick="{{ usePhoto }}" style="width: 100%; height: 180px; border: 2px dashed #cfc9c0; border-radius: 18px; background: #fbfaf8; font-size: 15px; cursor: pointer">Use the sample photo</button>
+            <button type="button" onClick="{{ usePhoto }}" style="width: 100%; height: 180px; border: 2px dashed #cfc9c0; border-radius: 0; background: #fbfaf8; font-size: 15px; cursor: pointer">Use the sample photo</button>
           </sc-if>
           <sc-if value="{{ hasPhoto }}" hint-placeholder-val="{{ false }}">
             <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%">
               <img alt="Burgundy crewneck" src="{{ samplePhoto }}" style="width: 160px; height: 240px">
               <label style="display: flex; flex-direction: column; gap: 4px; width: 100%; font-size: 13px; color: #5f5f5f">Name
-                <input type="text" value="{{ addName }}" onChange="{{ setAddName }}" style="min-height: 48px; padding: 0 12px; border: 1px solid #d9d5cf; border-radius: 14px; font-family: Inter, system-ui, sans-serif">
+                <input type="text" value="{{ addName }}" onChange="{{ setAddName }}" style="min-height: 48px; padding: 0 12px; border: 1px solid #161616; border-radius: 0; font-family: Inter, system-ui, sans-serif">
               </label>
               <label style="display: flex; flex-direction: column; gap: 4px; width: 100%; font-size: 13px; color: #5f5f5f">Type
-                <select value="{{ addType }}" onChange="{{ setAddType }}" style="min-height: 48px; padding: 0 12px; border: 1px solid #d9d5cf; border-radius: 14px; background: #ffffff; font-family: Inter, system-ui, sans-serif">
+                <select value="{{ addType }}" onChange="{{ setAddType }}" style="min-height: 48px; padding: 0 12px; border: 1px solid #161616; border-radius: 0; background: #faf6ef; font-family: Inter, system-ui, sans-serif">
                   <option value="top">Top (worn as the inner layer)</option>
                   <option value="outer">Outer layer (jacket, hoodie, cardigan)</option>
                   <option value="bottom" disabled>Bottom (needs a pants photo)</option>
@@ -384,14 +381,14 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
                 </select>
               </label>
               <label style="display: flex; flex-direction: column; gap: 4px; width: 100%; font-size: 13px; color: #5f5f5f">Colour
-                <select value="{{ addColour }}" onChange="{{ setAddColour }}" style="min-height: 48px; padding: 0 12px; border: 1px solid #d9d5cf; border-radius: 14px; background: #ffffff; font-family: Inter, system-ui, sans-serif">
+                <select value="{{ addColour }}" onChange="{{ setAddColour }}" style="min-height: 48px; padding: 0 12px; border: 1px solid #161616; border-radius: 0; background: #faf6ef; font-family: Inter, system-ui, sans-serif">
                   <option value="Black">Black</option><option value="White">White</option><option value="Grey">Grey</option><option value="Navy">Navy</option><option value="Blue">Blue</option><option value="Green">Green</option><option value="Brown">Brown</option><option value="Burgundy">Burgundy</option><option value="Other">Other</option>
                 </select>
               </label>
               <label style="display: flex; flex-direction: column; gap: 4px; width: 100%; font-size: 13px; color: #5f5f5f">Hanger number
-                <input type="number" min="1" max="50" value="{{ addNum }}" onChange="{{ setAddNum }}" style="min-height: 48px; padding: 0 12px; border: 1px solid #d9d5cf; border-radius: 14px; font-family: Inter, system-ui, sans-serif">
+                <input type="number" min="1" max="50" value="{{ addNum }}" onChange="{{ setAddNum }}" style="min-height: 48px; padding: 0 12px; border: 1px solid #161616; border-radius: 0; font-family: Inter, system-ui, sans-serif">
               </label>
-              <button type="button" onClick="{{ addPiece }}" style="width: 100%; min-height: 52px; border-radius: 999px; border: 1px solid #161616; background: #161616; color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer">Hang it up</button>
+              <button type="button" onClick="{{ addPiece }}" style="width: 100%; min-height: 52px; border-radius: 0; border: 1px solid #161616; background: #161616; color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer">Hang it up</button>
             </div>
           </sc-if>
         </div>
@@ -404,12 +401,12 @@ button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offse
 
 </div>
 
-<nav aria-label="Sections" style="position: fixed; left: 50%; bottom: 12px; z-index: 50; transform: translateX(-50%); display: flex; gap: 2px; width: min(380px, calc(100% - 20px)); padding: 6px; border-radius: 32px; background: #14151a; box-shadow: 0 16px 40px rgba(20,16,12,.38)">
+<nav aria-label="Sections" style="position: fixed; left: 50%; z-index: 50; transform: translateX(-50%); display: flex; gap: 2px; width: min(480px, 100%); bottom: 0; padding: 4px 6px calc(6px + env(safe-area-inset-bottom)); background: #f3ece1; border-top: 1px solid #161616">
   <sc-for list="{{ ptabs }}" as="t" hint-placeholder-count="5">
-    <button type="button" aria-label="{{ t.aria }}" aria-pressed="{{ t.pressed }}" onClick="{{ t.go }}" style="position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; padding: 0; border-radius: 26px; border: 0; background: {{ t.bg }}; color: {{ t.fg }}; font-size: 11px; font-weight: 600; cursor: pointer">
+    <button type="button" aria-label="{{ t.aria }}" aria-pressed="{{ t.pressed }}" onClick="{{ t.go }}" style="position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; padding: 0; border-radius: 0; border: 0; background: {{ t.bg }}; color: {{ t.fg }}; font-size: 11px; font-weight: 600; cursor: pointer">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{ t.fg }}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.d }}"/></svg>
       <span style="color: {{ t.fg }}">{{ t.label }}</span>
-      <span aria-hidden="true" style="position: absolute; top: 4px; right: 14%; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #d6420e; color: #ffffff; font-size: 11px; line-height: 18px; text-align: center; display: {{ t.badgeShow }}">{{ t.badge }}</span>
+      <span aria-hidden="true" style="position: absolute; top: 4px; right: 14%; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 0; background: #1747ff; color: #ffffff; font-size: 11px; line-height: 18px; text-align: center; display: {{ t.badgeShow }}">{{ t.badge }}</span>
     </button>
   </sc-for>
 </nav>
@@ -427,7 +424,7 @@ const ITEMS = {"crew_burgundy":{"name":"Burgundy crewneck","slot":"top","geo":"c
 const KEY = 'closet-phone-v1';
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const SLOTS = [['hat', 'Hat'], ['outer', 'Outer'], ['top', 'Top'], ['bottom', 'Bottom'], ['shoes', 'Shoes']];
-const GLOW = 'drop-shadow(0 0 2px rgba(214,66,14,0.95)) drop-shadow(0 0 9px rgba(255,120,60,0.7))';
+const GLOW = 'drop-shadow(0 0 2px rgba(23,71,255,0.95)) drop-shadow(0 0 9px rgba(80,120,255,0.7))';
 const NOTHING = { hat: null, outer: null, top: null, bottom: null, shoes: null };
 const LAYER_NAMES = { top: 'Top, inner layer', outer: 'Outer layer', bottom: 'Bottom', hat: 'Hat', shoes: 'Shoes' };
 const COLOURS = {"cardigan_black": "Purple", "jacket_ivory": "Ivory", "track_obsidian": "Obsidian", "oxford_blue": "Blue", "waffle_cream": "Cream", "fuzzy_brown": "Brown", "cable_cream": "Cream", "poplin_black": "Black", "polo_navy": "Blue", "ribbed_black": "Black", "ribbed_vetiver": "Green", "augusta_green": "Green", "showzero_red": "Red", "gapapc_black": "Black", "hoodie_acid": "Black", "katin_brown": "Brown", "katin_black": "Black", "shetland_green": "Green", "souffle_gray": "Grey", "polo_purple": "Purple", "zara_puffer": "Black", "goose_gray": "Grey", "polo_white": "White", "polo_black": "Black", "mango_navy": "Navy", "atom_hoody": "Black", "nike_fleece": "Grey", "skrillex_tee": "Black", "drake_tee": "Green", "sweat_chrome": "Grey", "jw_offwhite": "White", "express_brown": "Brown", "toteme_blue": "Blue", "susclude_black": "Black", "l541_indigo": "Indigo", "dickies_natural": "Natural", "alo_trouser": "Black", "l569_charcoal": "Charcoal", "crew_burgundy": "Burgundy", "hat_yankees_brown": "Brown", "hat_yankees_navy": "Navy", "hat_clb_white": "White", "shoes_mm_black": "Black", "shoes_mm_white": "White", "shoes_alo_trail": "Black", "boots_blundstone": "Black", "clogs_birkenstock": "Tobacco"};
@@ -756,8 +753,8 @@ class Component extends DCLogic {
       shade: wearing ? GLOW : 'drop-shadow(3px 6px 5px rgba(0,0,0,0.16))',
       frontShade: wearing ? GLOW : 'drop-shadow(0 12px 12px rgba(0,0,0,0.18))',
       tag: washing ? '#' + this.num(id) + ' in wash' : '#' + this.num(id),
-      tagBg: wearing ? '#d6420e' : washing ? '#8a867f' : '#17181d', tagFg: '#ffffff',
-      tagBorder: wearing ? '#d6420e' : washing ? '#8a867f' : '#17181d',
+      tagBg: wearing ? '#1747ff' : washing ? '#8a867f' : '#17181d', tagFg: '#ffffff',
+      tagBorder: wearing ? '#1747ff' : washing ? '#8a867f' : '#17181d',
       down: (e) => { this.touch = e.pointerType === 'touch'; this.before = this.state.active; },
       open: () => this.setState({ active: id }),
       // on a phone the first tap turns the piece and the second puts it on
@@ -775,7 +772,7 @@ class Component extends DCLogic {
     const hung = this.hung();
     const go = (tab) => () => { this.setState({ tab, message: '', moving: false, removing: null, spot: null }); try { window.scrollTo(0, 0); } catch (e) { /* no scrolling here */ } };
     const tabs = [['closet', 'Closet'], ['planner', 'Planner'], ['hangers', 'Hangers'], ['laundry', 'Laundry'], ['add', 'Add a piece'], ['size', 'My size']]
-      .map(([id, label]) => ({ label, go: go(id), pressed: s.tab === id ? 'true' : 'false', bg: s.tab === id ? '#ffffff' : 'transparent', fg: s.tab === id ? '#14151a' : '#d8d5cf', border: s.tab === id ? '#ffffff' : 'transparent' }));
+      .map(([id, label]) => ({ label, go: go(id), pressed: s.tab === id ? 'true' : 'false', bg: 'transparent', fg: s.tab === id ? '#1747ff' : '#161616', border: s.tab === id ? '#1747ff' : 'transparent' }));
 
     const rail = (title, slots, height) => {
       const list = hung.filter((id) => slots.indexOf(this.slotOf(id)) >= 0);
@@ -796,7 +793,7 @@ class Component extends DCLogic {
     const slots = SLOTS.map(([slot, label]) => {
       const id = s.worn[slot];
       const hangs = !!(id && s.hang[id]);
-      return { aria: id ? 'Take off ' + this.name(id) : label + ': nothing on', short: id ? this.name(id) : 'Nothing on', off: () => { if (id) this.wear(id); }, border: id ? '#d6420e' : '#e5e1da', bg: id ? '#fff3ec' : '#ffffff', fg: id ? '#161616' : '#6f6a62', label, name: id ? (hangs ? '#' + this.num(id) + ' ' : '') + this.name(id) : 'Nothing on', empty: !id, canDrag: hangs ? 'true' : 'false', cursor: hangs ? 'grab' : 'default', dragStart: (e) => hangs && this.startDrag(e, id), dragEnd: () => this.endDrag() };
+      return { aria: id ? 'Take off ' + this.name(id) : label + ': nothing on', short: id ? this.name(id) : 'Nothing on', off: () => { if (id) this.wear(id); }, border: id ? '#1747ff' : '#d8cdbb', bg: id ? '#faf6ef' : '#faf6ef', fg: id ? '#161616' : '#6f6a62', label, name: id ? (hangs ? '#' + this.num(id) + ' ' : '') + this.name(id) : 'Nothing on', empty: !id, canDrag: hangs ? 'true' : 'false', cursor: hangs ? 'grab' : 'default', dragStart: (e) => hangs && this.startDrag(e, id), dragEnd: () => this.endDrag() };
     });
     const stale = hung.filter((id) => (s.idle[id] || 0) >= 30 && !this.dirty(id) && s.worn[this.slotOf(id)] !== id)
       .map((id) => ({ num: this.num(id), name: this.name(id), days: s.idle[id], wear: () => this.wear(id) }));
@@ -813,7 +810,7 @@ class Component extends DCLogic {
       const action = planned ? 'Plan here' : o ? 'Clear day' : 'Free';
       return {
         title: day === today ? day + ' · today' : day,
-        border: day === today ? '#161616' : '#e5e1da',
+        border: day === today ? '#161616' : '#d8cdbb',
         layers: reg('day-' + day, 84, o ? this.shown(o) : []), fig: 'day-' + day,
         name: o ? o.name : 'Nothing planned',
         warning: o ? warn(o) : '',
@@ -831,7 +828,7 @@ class Component extends DCLogic {
       const picking = s.planning === o.key, chosen = compare.indexOf(o.key) >= 0;
       return {
         name: o.name, layers: reg('saved-' + o.key, 112, this.shown(o)), fig: 'saved-' + o.key, numbers: idsOf(o).filter((id) => s.hang[id]).map((id) => '#' + this.num(id)).join(' '), warning: warn(o),
-        border: picking || chosen ? '#d6420e' : '#e5e1da',
+        border: picking || chosen ? '#1747ff' : '#d8cdbb',
         planText: picking ? 'Pick a day' : 'Plan', planBg: picking ? '#161616' : '#ffffff', planFg: picking ? '#ffffff' : '#161616',
         compareText: chosen ? 'Comparing' : 'Compare',
         plan: () => this.setState({ planning: picking ? null : o.key, message: picking ? '' : 'Now choose a day for ' + o.name + '.' }),
@@ -862,7 +859,7 @@ class Component extends DCLogic {
         num: n, head: n + (spotName(n) ? ' · ' + spotName(n) : ''), filled: !!id, img: id ? ITEMS[id].front : '', fade: washing ? 0.2 : 1,
         note: id ? this.name(id) : 'Empty', status: washing ? 'In the wash' : '',
         label: 'Hanger ' + n + (spotName(n) ? ', ' + spotName(n) : '') + (id ? ', ' + this.name(id) + (washing ? ', in the laundry' : '') : ', empty'),
-        border: s.spot === n ? '#d6420e' : id ? '#d0d0d0' : '#ece8e1',
+        border: s.spot === n ? '#1747ff' : id ? '#d8cdbb' : '#d8cdbb',
         bg: id ? '#ffffff' : '#fbfaf8',
         pick: () => {
           if (s.moving && cur) {
@@ -905,12 +902,12 @@ class Component extends DCLogic {
     const act = s.active && s.hang[s.active] && s.tab === 'closet' && s.pane !== 'extras' ? s.active : null;
     const sheet = act ? { has: true, title: '#' + this.num(act) + ' ' + this.name(act), wearText: this.dirty(act) ? 'In the wash' : (s.worn[this.slotOf(act)] === act ? 'Take off' : 'Wear'), wear: () => this.wear(act), washText: this.dirty(act) ? 'Back on hanger' : 'To the wash', wash: () => this.dirty(act) ? this.fromWash(act) : this.toWash(act) } : { has: false };
     const ICON = { closet: 'M20.4 3.5 16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.2a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.4-2.2z', planner: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', hangers: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z', laundry: 'M4 10h16l-1.6 9.1a2 2 0 0 1-2 1.9H7.6a2 2 0 0 1-2-1.9zM8 10l2-6M16 10l-2-6', size: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z' };
-    const ptabs = [['closet', 'Closet'], ['planner', 'Outfits'], ['hangers', 'Hangers'], ['laundry', 'Laundry'], ['size', 'Me']].map(([id, label]) => { const on = s.tab === id, n = id === 'laundry' ? s.laundry.length : 0; return { label, d: ICON[id], go: go(id), aria: label + (n ? ', ' + n + ' in the wash' : ''), pressed: on ? 'true' : 'false', bg: on ? '#ffffff' : 'transparent', fg: on ? '#14151a' : '#d8d5cf', badge: n, badgeShow: n ? 'block' : 'none' }; });
+    const ptabs = [['closet', 'Closet'], ['planner', 'Outfits'], ['hangers', 'Hangers'], ['laundry', 'Laundry'], ['size', 'Me']].map(([id, label]) => { const on = s.tab === id, n = id === 'laundry' ? s.laundry.length : 0; return { label, d: ICON[id], go: go(id), aria: label + (n ? ', ' + n + ' in the wash' : ''), pressed: on ? 'true' : 'false', bg: 'transparent', fg: on ? '#1747ff' : '#161616', badge: n, badgeShow: n ? 'block' : 'none' }; });
     const adding = s.tab === 'add';
     const phone = {
       ptabs, sheet,
-      addLabel: adding ? 'Close add a piece' : 'Add a piece', addGo: adding ? go('closet') : go('add'), addIcon: adding ? 'M6 6l12 12M18 6 6 18' : 'M12 5v14M5 12h14', addBg: adding ? '#ffffff' : '#d6420e', addFg: adding ? '#14151a' : '#ffffff',
-      panes: [['tops', 'Tops'], ['bottoms', 'Bottoms'], ['extras', 'Hats, shoes']].map(([id, label]) => ({ label, pressed: s.pane === id ? 'true' : 'false', go: () => this.setState({ pane: id, active: null }), bg: s.pane === id ? '#161616' : '#ffffff', fg: s.pane === id ? '#ffffff' : '#161616', border: s.pane === id ? '#161616' : '#d9d5cf' })),
+      addLabel: adding ? 'Close add a piece' : 'Add a piece', addGo: adding ? go('closet') : go('add'), addIcon: adding ? 'M6 6l12 12M18 6 6 18' : 'M12 5v14M5 12h14', addBg: adding ? 'transparent' : '#161616', addFg: adding ? '#161616' : '#ffffff',
+      panes: [['tops', 'Tops'], ['bottoms', 'Bottoms'], ['extras', 'Hats, shoes']].map(([id, label]) => ({ label, pressed: s.pane === id ? 'true' : 'false', go: () => this.setState({ pane: id, active: null }), bg: s.pane === id ? '#161616' : '#faf6ef', fg: s.pane === id ? '#ffffff' : '#161616', border: s.pane === id ? '#161616' : '#161616' })),
       showAcc: s.pane === 'extras',
       closeSpot: () => this.setState({ spot: null })
     };
@@ -922,7 +919,7 @@ class Component extends DCLogic {
       sliders: SLIDERS.map(([id, label, min, max]) => ({ label, min, max, value: s.body[id], text: s.body[id] + (id === 'cm' ? ' cm' : '%'), set: (e) => this.keep({ body: { ...this.state.body, [id]: Number(e.target.value) } }) })),
       sizeReset: () => this.keep({ body: { ...BODY_DEFAULT }, message: 'Back to the standard mannequin.' }),
       basket: {
-        border: s.over ? '#d6420e' : '#bbbbbb', bg: s.over ? '#fff0e8' : '#fbfaf8',
+        border: s.over ? '#1747ff' : '#bbbbbb', bg: s.over ? '#fff0e8' : '#fbfaf8',
         text: 'Drag a piece here to wash it. ' + (s.laundry.length ? s.laundry.length + ' in the wash.' : 'Nothing in the wash.'),
         over: (e) => { if (!this.dragId) return; e.preventDefault(); if (!this.state.over) this.setState({ over: true }); },
         leave: () => { if (this.state.over) this.setState({ over: false }); },
@@ -932,7 +929,7 @@ class Component extends DCLogic {
       rails: s.pane === 'bottoms' ? [rail('Bottoms', ['bottom'], 384)] : s.pane === 'extras' ? [] : [rail('Tops and jackets', ['top', 'outer'], 310)],
       leave: () => this.setState({ active: null }),
       stale, hasStale: stale.length > 0,
-      weathers: [['cold', 'Cold'], ['mild', 'Mild'], ['warm', 'Warm']].map(([id, label]) => ({ label, pressed: s.weather === id ? 'true' : 'false', border: s.weather === id ? '#161616' : '#d0d0d0', bg: s.weather === id ? '#ececee' : '#ffffff', pick: () => this.setState({ weather: id, turnNo: 0 }) })),
+      weathers: [['cold', 'Cold'], ['mild', 'Mild'], ['warm', 'Warm']].map(([id, label]) => ({ label, pressed: s.weather === id ? 'true' : 'false', border: s.weather === id ? '#161616' : '#d8cdbb', bg: s.weather === id ? '#ececee' : '#ffffff', pick: () => this.setState({ weather: id, turnNo: 0 }) })),
       suggest: () => this.suggest(),
       shuffle: () => this.shuffle(),
       layers,
@@ -947,7 +944,7 @@ class Component extends DCLogic {
       share: () => this.setState({ message: 'Sharing is not connected in this preview.' }),
       tiles, hangerCount: hung.length + ' in use, ' + (50 - hung.length) + ' free.',
       noSpot: !s.spot, hasSpot: !!s.spot, spot, hasPick: !!p, picked,
-      shelves: [['hat', 'Hats'], ['shoes', 'Shoes']].map(([slot, title]) => ({ title, items: Object.keys(ITEMS).filter((id) => ITEMS[id].acc && this.slotOf(id) === slot).map((id) => { const wearing = s.worn[slot] === id; return { label: this.name(id) + (wearing ? ', wearing' : ''), name: this.name(id), front: ITEMS[id].front, pressed: wearing ? 'true' : 'false', border: wearing ? '#d6420e' : '#e5e1da', shade: wearing ? GLOW : 'drop-shadow(0 6px 6px rgba(0,0,0,0.18))', tagBg: wearing ? '#d6420e' : '#17181d', tagFg: '#ffffff', tagBorder: wearing ? '#d6420e' : '#17181d', press: () => this.wear(id) }; }) })),
+      shelves: [['hat', 'Hats'], ['shoes', 'Shoes']].map(([slot, title]) => ({ title, items: Object.keys(ITEMS).filter((id) => ITEMS[id].acc && this.slotOf(id) === slot).map((id) => { const wearing = s.worn[slot] === id; return { label: this.name(id) + (wearing ? ', wearing' : ''), name: this.name(id), front: ITEMS[id].front, pressed: wearing ? 'true' : 'false', border: wearing ? '#1747ff' : '#d8cdbb', shade: wearing ? GLOW : 'drop-shadow(0 6px 6px rgba(0,0,0,0.18))', tagBg: wearing ? '#1747ff' : '#17181d', tagFg: '#ffffff', tagBorder: wearing ? '#1747ff' : '#17181d', press: () => this.wear(id) }; }) })),
       washing, noLaundry: !washing.length, hasLaundry: washing.length > 0,
       laundryTitle: washing.length ? 'Missing from the closet: ' + washing.map((w) => '#' + w.num).join(', ') : 'Nothing is missing',
       allClean: () => this.keep({ laundry: [], message: 'Everything is back on its hanger.' }),
