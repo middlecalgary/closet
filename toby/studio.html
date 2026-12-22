@@ -59,9 +59,21 @@ button:focus-visible,input:focus-visible{outline:2px solid #1747ff;outline-offse
   <sc-if value="{{ isCloset }}" hint-placeholder-val="{{ true }}">
     <div style="display: flex; flex-wrap: wrap; align-items: stretch; min-height: 820px">
       <div style="flex: 1 1 520px; min-width: 0; box-sizing: border-box; padding: 30px 32px 40px; display: flex; flex-direction: column; gap: 10px; border-right: 1px solid #161616">
-        <div style="margin-bottom: 6px">
-          <h2 style="margin: 0; font-size: 50px; line-height: 1.04; font-weight: 800; letter-spacing: -0.04em">Toby&#8217;s closet</h2>
-          <p style="margin: 8px 0 0; font-size: 20px; color: #3c3a36">{{ pieceCount }} pieces</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 6px">
+          <div>
+            <h2 style="margin: 0; font-size: 50px; line-height: 1.04; font-weight: 800; letter-spacing: -0.04em">Toby&#8217;s closet</h2>
+            <p style="margin: 8px 0 0; font-size: 20px; color: #3c3a36">{{ pieceText }}</p>
+          </div>
+          <select aria-label="Which pieces to show" value="{{ filter }}" onChange="{{ setFilter }}" style="appearance: none; -webkit-appearance: none; min-height: 48px; padding: 0 46px 0 16px; border: 1px solid #161616; border-radius: 0; background: #faf6ef url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23161616%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22m6 9 6 6 6-6%22/></svg>') no-repeat right 16px center; font: 500 18px Inter, system-ui, sans-serif; cursor: pointer">
+            <option value="all">All pieces</option>
+            <option value="top">Tops</option>
+            <option value="outer">Outerwear</option>
+            <option value="bottom">Bottoms</option>
+            <option value="hat">Hats</option>
+            <option value="shoes">Shoes</option>
+            <option value="laundry">In the laundry</option>
+            <option value="stale">Not worn in a month</option>
+          </select>
         </div>
         <div role="group" aria-label="Laundry basket" onDragOver="{{ basket.over }}" onDragLeave="{{ basket.leave }}" onDrop="{{ basket.drop }}" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; min-height: 52px; box-sizing: border-box; padding: 6px 16px; border-radius: 0; border: 2px dashed {{ basket.border }}; background: {{ basket.bg }}; font-size: 14px">
       <span style="font-weight: 600; pointer-events: none">Laundry basket</span>
@@ -124,6 +136,9 @@ button:focus-visible,input:focus-visible{outline:2px solid #1747ff;outline-offse
           </section>
         </sc-for>
 
+        <sc-if value="{{ nothingShown }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 18px 0 0; font-size: 18px; color: #3c3a36">Nothing here right now.</p>
+        </sc-if>
       </div>
 
       <aside aria-label="Outfit on the mannequin" style="flex: 0 1 650px; min-width: 0; box-sizing: border-box; padding: 30px 32px 40px">
@@ -792,8 +807,10 @@ class Component extends DCLogic {
     const tabs = [['closet', 'Closet'], ['hangers', 'Hangers'], ['laundry', 'Laundry' + (s.laundry.length ? ' (' + s.laundry.length + ')' : '')], ['planner', 'Planner'], ['size', 'My size']]
       .map(([id, label]) => ({ label, go: go(id), pressed: s.tab === id ? 'true' : 'false', bg: 'transparent', fg: s.tab === id ? '#1747ff' : '#161616', border: s.tab === id ? '#1747ff' : 'transparent' }));
 
+    const filt = s.filter || 'all';
+    const inF = (id) => filt === 'all' || (filt === 'laundry' ? this.dirty(id) : filt === 'stale' ? (s.idle[id] || 0) >= 30 : this.slotOf(id) === filt);
     const rail = (title, slots, height) => {
-      const list = hung.filter((id) => slots.indexOf(this.slotOf(id)) >= 0);
+      const list = hung.filter((id) => slots.indexOf(this.slotOf(id)) >= 0 && inF(id));
       const at = list.indexOf(s.active);
       return {
         title, height, width: Math.max(620, list.length * 100 + 160),
@@ -934,11 +951,13 @@ class Component extends DCLogic {
         drop: (e) => { e.preventDefault(); const id = this.dragId; this.dragId = null; this.setState({ over: false }); if (id && this.state.hang[id] && !this.dirty(id)) this.toWash(id); }
       },
       isCloset: s.tab === 'closet', isPlanner: s.tab === 'planner', isHangers: s.tab === 'hangers', isLaundry: s.tab === 'laundry', isAdd: s.tab === 'add',
-      rails: [rail('Tops and jackets', ['top', 'outer'], 310), rail('Bottoms', ['bottom'], 384)],
+      rails: [rail('Tops & outerwear', ['top', 'outer'], 310), rail('Bottoms', ['bottom'], 384)].filter((r) => r.items.length),
       leave: () => this.setState({ active: null }),
       goAdd: go('add'),
-      pieceCount: hung.length + Object.keys(ITEMS).filter((id) => ITEMS[id].acc).length,
-      stale, hasStale: stale.length > 0,
+      pieceText: (() => { const n = hung.filter(inF).length + Object.keys(ITEMS).filter((id) => ITEMS[id].acc && inF(id)).length; return n + (n === 1 ? ' piece' : ' pieces'); })(),
+      filter: filt, setFilter: (e) => this.setState({ filter: e.target.value, active: null }),
+      nothingShown: !hung.some(inF) && !Object.keys(ITEMS).some((id) => ITEMS[id].acc && inF(id)),
+      stale, hasStale: stale.length > 0 && (filt === 'all' || filt === 'stale'),
       weathers: [['cold', 'Cold'], ['mild', 'Mild'], ['warm', 'Warm']].map(([id, label]) => { const on = s.weather === id; return { label, pressed: on ? 'true' : 'false', border: on ? '#1747ff' : '#161616', bg: on ? '#faf6ef' : 'transparent', fg: on ? '#1747ff' : '#161616', weight: on ? 700 : 500, z: on ? 2 : 1, pick: () => this.setState({ weather: id, turnNo: 0 }) }; }),
       suggest: () => this.suggest(),
       shuffle: () => this.shuffle(),
@@ -954,7 +973,7 @@ class Component extends DCLogic {
       share: () => this.setState({ message: 'Sharing is not connected in this preview.' }),
       tiles, hangerCount: hung.length + ' in use, ' + (50 - hung.length) + ' free.',
       noSpot: !s.spot, hasSpot: !!s.spot, spot, hasPick: !!p, picked,
-      shelves: [['hat', 'Hats'], ['shoes', 'Shoes']].map(([slot, title]) => ({ title, items: Object.keys(ITEMS).filter((id) => ITEMS[id].acc && this.slotOf(id) === slot).map((id) => { const wearing = s.worn[slot] === id; return { label: this.name(id) + (wearing ? ', wearing' : ''), name: this.name(id), front: ITEMS[id].front, pressed: wearing ? 'true' : 'false', border: wearing ? '#1747ff' : '#d8cdbb', shade: wearing ? GLOW : 'drop-shadow(0 6px 6px rgba(0,0,0,0.18))', tagBg: wearing ? '#1747ff' : '#17181d', tagFg: '#ffffff', tagBorder: wearing ? '#1747ff' : '#17181d', press: () => this.wear(id) }; }) })),
+      shelves: [['hat', 'Hats'], ['shoes', 'Shoes']].map(([slot, title]) => ({ title, items: Object.keys(ITEMS).filter((id) => ITEMS[id].acc && this.slotOf(id) === slot && inF(id)).map((id) => { const wearing = s.worn[slot] === id; return { label: this.name(id) + (wearing ? ', wearing' : ''), name: this.name(id), front: ITEMS[id].front, pressed: wearing ? 'true' : 'false', border: wearing ? '#1747ff' : '#d8cdbb', shade: wearing ? GLOW : 'drop-shadow(0 6px 6px rgba(0,0,0,0.18))', tagBg: wearing ? '#1747ff' : '#17181d', tagFg: '#ffffff', tagBorder: wearing ? '#1747ff' : '#17181d', press: () => this.wear(id) }; }) })).filter((sh) => sh.items.length),
       washing, noLaundry: !washing.length, hasLaundry: washing.length > 0,
       laundryTitle: washing.length ? 'Missing from the closet: ' + washing.map((w) => '#' + w.num).join(', ') : 'Nothing is missing',
       allClean: () => this.keep({ laundry: [], message: 'Everything is back on its hanger.' }),
