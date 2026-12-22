@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Closet app preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#14151a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Closet">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#e8e5df}
+a{color:#333333}a:hover{color:#000000}
+button{font-family:Inter,system-ui,sans-serif;color:#161616}
+button:disabled{opacity:.45;cursor:default}
+button{transition:transform .15s ease, box-shadow .15s ease, background-color .15s ease, border-color .15s ease}
+button:not([draggable]):not(:disabled):hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(60,45,30,.14)}
+button:not([draggable]):not(:disabled):active{transform:translateY(0)}
+input,select{color:#161616;transition:border-color .15s ease, box-shadow .15s ease}
+input:focus,select:focus{border-color:#d6420e !important;box-shadow:0 0 0 3px rgba(214,66,14,.18)}
+input[type=range]{accent-color:#d6420e}
+button:focus-visible,input:focus-visible{outline:2px solid #d6420e;outline-offset:2px}
+@keyframes drop{0%{opacity:0;transform:translateY(-36px)}65%{opacity:1;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){.m{transition:none !important;animation:none !important}}
+</style>
+</helmet>
+<div style="position: relative; min-height: 900px; box-sizing: border-box; background: radial-gradient(1200px 560px at 50% -120px, #ffffff 0%, #f2f0ec 55%, #e8e5df 100%); color: #161616; font-family: Inter, system-ui, sans-serif; padding: 20px 20px 28px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 22px; border-radius: 32px; background: #14151a; color: #f4f2ee; box-shadow: 0 18px 44px rgba(20,16,12,.28)">
+    <div style="display: flex; align-items: center; gap: 14px">
+      <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 11.5V10c0-1.4 1.2-2 2.2-2.6A3 3 0 1 0 11 5.2" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/><path d="M14 11.5 3.5 19.2a1.2 1.2 0 0 0 .7 2.2h19.6a1.2 1.2 0 0 0 .7-2.2z" fill="none" stroke="#ff8a4d" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <div>
+        <h1 style="margin: 0; font-size: 17px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase">Closet</h1>
+        <p style="margin: 2px 0 0; font-size: 12px; color: #b9b5ad">Know what you own. Know what to wear.</p>
+      </div>
+    </div>
+    <nav aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 6px">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+        <button type="button" aria-pressed="{{ t.pressed }}" onClick="{{ t.go }}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid {{ t.border }}; background: {{ t.bg }}; color: {{ t.fg }}; font-size: 14px; font-weight: 500; cursor: pointer">{{ t.label }}</button>
+      </sc-for>
+    </nav>
+  </header>
+
+  <div aria-live="polite" style="position: absolute; left: 0; right: 0; top: 96px; display: flex; justify-content: center; pointer-events: none; z-index: 40">
+    <sc-if value="{{ hasMessage }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width: 520px; padding: 12px 22px; border-radius: 999px; background: #14151a; color: #ffffff; font-size: 14px; box-shadow: 0 16px 40px rgba(20,16,12,.3)">{{ message }}</div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ isCloset }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+    <div role="group" aria-label="Laundry basket" onDragOver="{{ basket.over }}" onDragLeave="{{ basket.leave }}" onDrop="{{ basket.drop }}" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; min-height: 52px; box-sizing: border-box; padding: 6px 16px; border-radius: 12px; border: 2px dashed {{ basket.border }}; background: {{ basket.bg }}; font-size: 14px">
+      <span style="font-weight: 600; pointer-events: none">Laundry basket</span>
+      <span style="color: #5f5f5f; pointer-events: none">{{ basket.text }}</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 28px; padding: 28px; border-radius: 36px; background: linear-gradient(180deg, #ffffff 0%, #f7f5f1 100%); box-shadow: 0 34px 80px rgba(70,50,30,.14), inset 0 0 0 1px rgba(255,255,255,.9)">
+      <div style="flex: 1 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+        <sc-for list="{{ rails }}" as="rail" hint-placeholder-count="2">
+          <section aria-label="{{ rail.title }}">
+            <h2 style="margin: 0 0 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6f6a62">{{ rail.title }}</h2>
+            <div style="overflow-x: auto; overflow-y: hidden">
+              <div onMouseLeave="{{ leave }}" style="position: relative; width: {{ rail.width }}px; height: {{ rail.height }}px; margin: 0 auto">
+                <div aria-hidden="true" style="position: absolute; left: 16px; right: 16px; top: 14px; height: 6px; border-radius: 3px; background: linear-gradient(180deg, #f7f8fa, #a7acb4 50%, #6b7078); box-shadow: 0 7px 10px rgba(0,0,0,0.15)"></div>
+                <div aria-hidden="true" style="position: absolute; left: 16px; top: 0; width: 6px; height: 34px; border-radius: 3px; background: linear-gradient(90deg, #f1f2f4, #8e939b)"></div>
+                <div aria-hidden="true" style="position: absolute; right: 16px; top: 0; width: 6px; height: 34px; border-radius: 3px; background: linear-gradient(90deg, #f1f2f4, #8e939b)"></div>
+                <div style="display: flex; justify-content: center; height: 100%">
+                  <sc-for list="{{ rail.items }}" as="it" hint-placeholder-count="5">
+                    <button type="button" aria-label="{{ it.label }}" aria-pressed="{{ it.pressed }}" draggable="{{ it.canDrag }}" onDragStart="{{ it.dragStart }}" onDragEnd="{{ it.dragEnd }}" onPointerDown="{{ it.down }}" onMouseEnter="{{ it.open }}" onFocus="{{ it.open }}" onClick="{{ it.press }}" style="position: relative; flex: 0 0 100px; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; z-index: {{ it.z }}">
+                      <span class="m" style="display: block; position: absolute; left: 50%; top: 0; width: 0; height: 100%; pointer-events: none; transform: translateX({{ it.shift }}px); transition: transform 0.6s cubic-bezier(.4,0,.2,1)">
+                        <span class="m" style="display: block; position: relative; width: 0; height: 100%; animation: drop 0.7s cubic-bezier(.3,.6,.3,1) {{ it.enter }}s both">
+                          <span style="display: block; opacity: {{ it.present }}; filter: {{ it.wash }}">
+                            <img class="m" alt="" src="{{ it.side }}" style="position: absolute; left: {{ it.box.s.x }}px; top: {{ it.box.s.y }}px; width: {{ it.box.s.w }}px; height: {{ it.box.s.h }}px; max-width: none; transform-origin: {{ it.box.s.o }}px 0; transform: scaleX({{ it.sideScale }}); opacity: {{ it.sideOpacity }}; filter: {{ it.shade }}; transition: {{ it.sideMotion }}">
+                            <span class="m" style="display: block; position: absolute; left: 0; top: 0; opacity: {{ it.midArrived }}; transition: {{ it.midArriveMotion }}">
+                              <img class="m" alt="" src="{{ it.mid }}" style="position: absolute; left: {{ it.box.m.x }}px; top: {{ it.box.m.y }}px; width: {{ it.box.m.w }}px; height: {{ it.box.m.h }}px; max-width: none; transform-origin: {{ it.box.m.o }}px 0; transform: scaleX({{ it.midScale }}); opacity: {{ it.midStaying }}; filter: {{ it.shade }}; transition: {{ it.midMotion }}">
+                            </span>
+                            <img class="m" alt="" src="{{ it.front }}" style="position: absolute; left: {{ it.box.f.x }}px; top: {{ it.box.f.y }}px; width: {{ it.box.f.w }}px; height: {{ it.box.f.h }}px; max-width: none; transform-origin: {{ it.box.f.o }}px 0; transform: scaleX({{ it.frontScale }}); opacity: {{ it.frontOpacity }}; filter: {{ it.frontShade }}; transition: {{ it.frontMotion }}">
+                          </span>
+                        </span>
+                      </span>
+                      <span style="position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); white-space: nowrap; padding: 3px 10px; border-radius: 7px 12px 12px 7px; border: 1px solid {{ it.tagBorder }}; background: {{ it.tagBg }}; color: {{ it.tagFg }}; font-size: 12px; font-weight: 600"><span aria-hidden="true" style="display: inline-block; width: 5px; height: 5px; margin-right: 6px; border-radius: 50%; background: #f1efeb; opacity: 0.7; vertical-align: middle"></span>{{ it.tag }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+            <div style="height: 20px; text-align: center; font-size: 14px; font-weight: 500">{{ rail.caption }}</div>
+          </section>
+        </sc-for>
+
+        <sc-if value="{{ hasStale }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: #ffffff; box-shadow: 0 12px 32px rgba(70,50,30,.10)">
+            <span style="font-size: 13px; font-weight: 600">Not worn in a month</span>
+            <sc-for list="{{ stale }}" as="s" hint-placeholder-count="3">
+              <button type="button" onClick="{{ s.wear }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #d9d5cf; background: #ffffff; font-size: 13px; cursor: pointer">#{{ s.num }} {{ s.name }} · {{ s.days }} days</button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-for list="{{ shelves }}" as="shelf" hint-placeholder-count="2">
+          <section aria-label="{{ shelf.title }}">
+            <h2 style="margin: 10px 0 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6f6a62">{{ shelf.title }}</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px">
+              <sc-for list="{{ shelf.items }}" as="a" hint-placeholder-count="1">
+                <button type="button" aria-label="{{ a.label }}" aria-pressed="{{ a.pressed }}" onClick="{{ a.press }}" style="display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 148px; height: 140px; box-sizing: border-box; padding: 10px 8px 8px; border-radius: 18px; border: 1px solid {{ a.border }}; background: #ffffff; box-shadow: 0 12px 32px rgba(70,50,30,.10); cursor: pointer">
+                  <span style="display: flex; align-items: center; justify-content: center; height: 84px"><img alt="" src="{{ a.front }}" style="max-width: 120px; max-height: 84px; filter: {{ a.shade }}"></span>
+                  <span style="max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 10px; border-radius: 999px; border: 1px solid {{ a.tagBorder }}; background: {{ a.tagBg }}; color: {{ a.tagFg }}; font-size: 12px; font-weight: 600">{{ a.name }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </section>
+        </sc-for>
+      </div>
+
+      <aside aria-label="Outfit on the mannequin" style="flex: 0 0 auto; min-width: 320px; box-sizing: border-box; padding: 18px 18px 20px; border-radius: 28px; background: radial-gradient(ellipse at 50% 30%, #ffffff 0%, #ebe7df 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), 0 14px 34px rgba(70,50,30,.10); display: flex; flex-direction: column; align-items: center; gap: 8px">
+        <div role="group" aria-label="Weather" style="display: flex; gap: 4px; width: 100%">
+          <sc-for list="{{ weathers }}" as="w" hint-placeholder-count="3">
+            <button type="button" aria-pressed="{{ w.pressed }}" onClick="{{ w.pick }}" style="flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid {{ w.border }}; background: {{ w.bg }}; font-size: 13px; cursor: pointer">{{ w.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 8px; width: 100%">
+          <button type="button" onClick="{{ suggest }}" style="flex: 1 1 auto; min-height: 44px; padding: 0 10px; border-radius: 999px; border: 1px solid #161616; background: #161616; color: #ffffff; font-size: 14px; font-weight: 500; cursor: pointer">What should I wear?</button>
+          <button type="button" aria-label="Shuffle for a random outfit idea" onClick="{{ shuffle }}" style="flex: 0 0 auto; min-height: 44px; padding: 0 16px; display: flex; align-items: center; gap: 8px; border-radius: 999px; border: 1px solid #d6420e; background: #fff0e8; color: #9a2f08; font-size: 14px; font-weight: 600; cursor: pointer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></svg>
+            Shuffle
+          </button>
+        </div>
+        <div role="img" aria-label="{{ outfitLabel }}" style="position: relative; width: {{ bm.w }}px; height: {{ bm.h }}px">
+  <div aria-hidden="true" style="position: absolute; left: 50%; bottom: -10px; width: 86%; height: 28px; transform: translateX(-50%); background: radial-gradient(ellipse at 50% 50%, rgba(40,28,16,.36), rgba(40,28,16,0) 70%)"></div>
+          <div style="position: absolute; left: 0; top: 0; width: 270px; height: 614px; display: {{ bm.imgs }}">
+            <sc-for list="{{ layers }}" as="layer" hint-placeholder-count="10">
+              <img class="m" alt="" src="{{ layer.src }}" style="position: absolute; left: 0; top: 0; width: 270px; height: 614px; opacity: {{ layer.opacity }}; transform: translateY({{ layer.lift }}px); transition: opacity 0.3s ease, transform 0.3s ease">
+            </sc-for>
+          </div>
+<canvas data-fig="main" style="display: {{ bm.cv }}; position: absolute; left: 0; top: 0; width: {{ bm.w }}px; height: {{ bm.h }}px"></canvas>
+        </div>
+        <ul style="list-style: none; margin: 0; padding: 0; width: 100%; font-size: 14px">
+          <sc-for list="{{ slots }}" as="slot" hint-placeholder-count="3">
+            <li draggable="{{ slot.canDrag }}" onDragStart="{{ slot.dragStart }}" onDragEnd="{{ slot.dragEnd }}" style="display: flex; align-items: center; gap: 8px; min-height: 46px; border-top: 1px solid #ece8e1; cursor: {{ slot.cursor }}">
+              <span style="width: 52px; color: #5f5f5f">{{ slot.label }}</span>
+              <span style="flex: 1; font-weight: 500">{{ slot.name }}</span>
+            </li>
+          </sc-for>
+        </ul>
+        <div style="display: flex; gap: 8px; width: 100%">
+          <input type="text" aria-label="Name for this outfit" placeholder="Name this outfit" value="{{ draft }}" onChange="{{ setDraft }}" style="flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #d9d5cf; border-radius: 12px; font: 14px Inter, system-ui, sans-serif">
+          <button type="button" onClick="{{ save }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #d9d5cf; border-radius: 12px; background: #ffffff; font-size: 14px; font-weight: 500; cursor: pointer">Save</button>
+        </div>
+        <div style="display: flex; gap: 8px; width: 100%">
+          <button type="button" onClick="{{ wore }}" style="flex: 1; min-height: 44px; border: 1px solid #d9d5cf; border-radius: 12px; background: #ffffff; font-size: 14px; font-weight: 500; cursor: pointer">Wore it today</button>
+          <button type="button" onClick="{{ clear }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #d9d5cf; border-radius: 12px; background: #ffffff; font-size: 14px; cursor: pointer">Clear</button>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isPlanner }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 22px; padding: 28px; border-radius: 28px; background: rgba(255,255,255,.72); box-shadow: 0 24px 60px rgba(70,50,30,.10), inset 0 0 0 1px rgba(255,255,255,.9)">
+      <section aria-label="This week">
+        <h2 style="margin: 0 0 4px; font-size: 21px; font-weight: 700; letter-spacing: -0.02em">This week</h2>
+        <p style="margin: 0 0 10px; font-size: 14px; color: #5f5f5f">{{ planHint }}</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px">
+          <sc-for list="{{ week }}" as="d" hint-placeholder-count="7">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px; border-radius: 20px; background: #ffffff; box-shadow: 0 12px 32px rgba(70,50,30,.10); border: 1px solid {{ d.border }}">
+              <div style="font-size: 13px; font-weight: 600">{{ d.title }}</div>
+              <div aria-hidden="true" style="position: relative; width: {{ bd.w }}px; height: {{ bd.h }}px">
+                <div style="position: absolute; left: 0; top: 0; width: 88px; height: 200px; display: {{ bd.imgs }}">
+                  <sc-for list="{{ d.layers }}" as="l" hint-placeholder-count="4">
+                    <img alt="" src="{{ l }}" style="position: absolute; left: 0; top: 0; width: 88px; height: 200px">
+                  </sc-for>
+                </div>
+<canvas data-fig="{{ d.fig }}" style="display: {{ bd.cv }}; position: absolute; left: 0; top: 0; width: {{ bd.w }}px; height: {{ bd.h }}px"></canvas>
+              </div>
+              <div style="font-size: 13px; text-align: center; min-height: 18px">{{ d.name }}</div>
+              <div style="font-size: 12px; text-align: center; min-height: 16px; color: #a23b00">{{ d.warning }}</div>
+              <button type="button" aria-label="{{ d.actionLabel }}" onClick="{{ d.act }}" disabled="{{ d.idle }}" style="width: 100%; min-height: 44px; border-radius: 12px; border: 1px solid #d9d5cf; background: #ffffff; font-size: 13px; cursor: pointer">{{ d.action }}</button>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section aria-label="Saved outfits">
+        <h2 style="margin: 0 0 10px; font-size: 21px; font-weight: 700; letter-spacing: -0.02em">Saved outfits</h2>
+        <sc-if value="{{ noOutfits }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; font-size: 14px; color: #5f5f5f">Nothing saved yet. Put an outfit on the mannequin and press Save.</p>
+        </sc-if>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <sc-for list="{{ saved }}" as="o" hint-placeholder-count="2">
+            <div style="width: 210px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px; border-radius: 22px; background: #ffffff; box-shadow: 0 12px 32px rgba(70,50,30,.10); border: 2px solid {{ o.border }}">
+              <div aria-hidden="true" style="position: relative; width: {{ bs.w }}px; height: {{ bs.h }}px">
+                <div style="position: absolute; left: 0; top: 0; width: 110px; height: 250px; display: {{ bs.imgs }}">
+                  <sc-for list="{{ o.layers }}" as="l" hint-placeholder-count="4">
+                    <img alt="" src="{{ l }}" style="position: absolute; left: 0; top: 0; width: 110px; height: 250px">
+                  </sc-for>
+                </div>
+<canvas data-fig="{{ o.fig }}" style="display: {{ bs.cv }}; position: absolute; left: 0; top: 0; width: {{ bs.w }}px; height: {{ bs.h }}px"></canvas>
+              </div>
+              <div style="font-size: 14px; font-weight: 600; text-align: center">{{ o.name }}</div>
+              <div style="font-size: 12px; color: #5f5f5f">Hangers {{ o.numbers }}</div>
+              <div style="font-size: 12px; min-height: 16px; color: #a23b00">{{ o.warning }}</div>
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%">
+                <button type="button" onClick="{{ o.plan }}" style="min-height: 44px; border-radius: 12px; border: 1px solid #161616; background: {{ o.planBg }}; color: {{ o.planFg }}; font-size: 13px; cursor: pointer">{{ o.planText }}</button>
+                <button type="button" onClick="{{ o.wear }}" style="min-height: 44px; border-radius: 12px; border: 1px solid #d9d5cf; background: #ffffff; font-size: 13px; cursor: pointer">Try on</button>
+                <button type="button" onClick="{{ o.compare }}" style="min-height: 44px; border-radius: 12px; border: 1px solid #d9d5cf; background: #ffffff; font-size: 13px; cursor: pointer">{{ o.compareText }}</button>
+                <button type="button" onClick="{{ o.remove }}" style="min-height: 44px; border-radius: 12px; border: 1px solid #d9d5cf; background: #ffffff; font-size: 13px; cursor: pointer">Delete</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <sc-if value="{{ comparing }}" hint-placeholder-val="{{ false }}">
+        <section aria-label="Which one" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px; border-radius: 14px; background: #ffffff; box-shadow: 0 12px 32px rgba(70,50,30,.10)">
+          <h2 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em">Which one?</h2>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 24px">
+            <sc-for list="{{ pair }}" as="p" hint-placeholder-count="2">
+              <figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+                <div aria-hidden="true" style="position: relative; width: {{ bc.w }}px; height: {{ bc.h }}px">
+                  <div style="position: absolute; left: 0; top: 0; width: 176px; height: 400px; display: {{ bc.imgs }}">
+                    <sc-for list="{{ p.layers }}" as="l" hint-placeholder-count="4">
+                      <img alt="" src="{{ l }}" style="position: absolute; left: 0; top: 0; width: 176px; height: 400px">
+                    </sc-for>
+                  </div>
+<canvas data-fig="{{ p.fig }}" style="display: {{ bc.cv }}; position: absolute; left: 0; top: 0; width: {{ bc.w }}px; height: {{ bc.h }}px"></canvas>
+                </div>
+                <figcaption style="font-size: 14px; font-weight: 600">{{ p.name }}</figcaption>
+              </figure>
+            </sc-for>
+          </div>
+          <button type="button" onClick="{{ share }}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #161616; background: #ffffff; font-size: 14px; cursor: pointer">Ask a friend</button>
+        </section>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isHangers }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; padding: 28px; border-radius: 28px; background: rgba(255,255,255,.72); box-shadow: 0 24px 60px rgba(70,50,30,.10), inset 0 0 0 1px rgba(255,255,255,.9)">
+      <section aria-label="Hanger numbers" style="flex: 999 1 560px; min-width: 0">
+        <h2 style="margin: 0 0 4px; font-size: 21px; font-weight: 700; letter-spacing: -0.02em">Your 50 hangers</h2>
+        <p style="margin: 0 0 10px; font-size: 14px; color: #5f5f5f">Label your real hangers 1 to 50. Each piece keeps its number, so you always know where it lives. A piece in the wash keeps its spot until you remove it. {{ hangerCount }}</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px">
+          <sc-for list="{{ tiles }}" as="h" hint-placeholder-count="20">
+            <button type="button" aria-label="{{ h.label }}" onClick="{{ h.pick }}" style="display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 142px; padding: 6px 4px; border-radius: 16px; box-shadow: 0 6px 16px rgba(70,50,30,.07); border: 2px solid {{ h.border }}; background: {{ h.bg }}; cursor: pointer">
+              <span style="max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600">{{ h.head }}</span>
+              <sc-if value="{{ h.filled }}" hint-placeholder-val="{{ false }}">
+                <img alt="" src="{{ h.img }}" style="width: 56px; height: 84px; opacity: {{ h.fade }}">
+              </sc-if>
+              <span style="max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: #3f3f3f">{{ h.note }}</span>
+              <span style="min-height: 13px; font-size: 10.5px; color: #a23b00">{{ h.status }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+      <aside aria-label="Selected hanger" style="flex: 1 0 240px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px; border-radius: 14px; background: #ffffff; box-shadow: 0 12px 32px rgba(70,50,30,.10)">
+        <sc-if value="{{ noSpot }}" hint-placeholder-val="{{ true }}">
+          <p style="margin: 0; font-size: 14px; color: #5f5f5f; text-align: center">Choose a hanger to see what is on it and to name the spot.</p>
+        </sc-if>
+        <sc-if value="{{ hasSpot }}" hint-placeholder-val="{{ false }}">
+          <h3 style="margin: 0; font-size: 17px; font-weight: 600">Hanger #{{ spot.num }}</h3>
+          <label style="display: flex; flex-direction: column; gap: 4px; width: 200px; font-size: 13px; color: #5f5f5f">Hanger name
+            <input type="text" placeholder="For example: Work shirts" value="{{ spot.name }}" onChange="{{ spot.rename }}" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #d9d5cf; border-radius: 12px; font: 14px Inter, system-ui, sans-serif">
+          </label>
+          <p style="margin: 0; width: 200px; font-size: 13px; color: #5f5f5f">{{ spot.note }}</p>
+        </sc-if>
+        <sc-if value="{{ hasPick }}" hint-placeholder-val="{{ false }}">
+          <img alt="{{ picked.shownName }}" src="{{ picked.front }}" style="width: 200px; height: 300px">
+          <label style="display: flex; flex-direction: column; gap: 4px; width: 200px; font-size: 13px; color: #5f5f5f">Piece name
+            <input type="text" value="{{ picked.name }}" onChange="{{ picked.rename }}" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #d9d5cf; border-radius: 12px; font: 14px Inter, system-ui, sans-serif">
+          </label>
+          <p style="margin: 0; width: 200px; font-size: 13px; color: #5f5f5f">{{ picked.facts }}</p>
+          <p style="margin: 0; width: 200px; font-size: 13px; color: #5f5f5f">{{ picked.history }}</p>
+          <button type="button" onClick="{{ picked.wear }}" style="width: 200px; min-height: 44px; border-radius: 999px; border: 1px solid #161616; background: #161616; color: #ffffff; font-size: 14px; cursor: pointer">Try on</button>
+          <button type="button" onClick="{{ picked.move }}" style="width: 200px; min-height: 44px; border-radius: 999px; border: 1px solid #d9d5cf; background: #ffffff; font-size: 14px; cursor: pointer">{{ picked.moveText }}</button>
+          <button type="button" onClick="{{ picked.laundry }}" style="width: 200px; min-height: 44px; border-radius: 999px; border: 1px solid #d9d5cf; background: #ffffff; font-size: 14px; cursor: pointer">{{ picked.laundryText }}</button>
+          <button type="button" onClick="{{ picked.remove }}" style="width: 200px; min-height: 44px; border-radius: 999px; border: 1px solid #d9d5cf; background: #ffffff; color: #a23b00; font-size: 14px; cursor: pointer">{{ picked.removeText }}</button>
+        </sc-if>
+      </aside>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isLaundry }}" hint-placeholder-val="{{ false }}">
+    <section aria-label="Laundry" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 28px; background: rgba(255,255,255,.72); box-shadow: 0 24px 60px rgba(70,50,30,.10), inset 0 0 0 1px rgba(255,255,255,.9)">
+      <h2 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em">{{ laundryTitle }}</h2>
+      <sc-if value="{{ noLaundry }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; font-size: 14px; color: #5f5f5f">Every piece is on its hanger.</p>
+      </sc-if>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <sc-for list="{{ washing }}" as="p" hint-placeholder-count="2">
+          <div style="width: 180px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px; border-radius: 20px; background: #ffffff; box-shadow: 0 12px 32px rgba(70,50,30,.10); border: 1px solid #ebe7e0">
+            <img alt="" src="{{ p.front }}" style="width: 120px; height: 180px">
+            <div style="font-size: 14px; font-weight: 600; text-align: center">{{ p.name }}</div>
+            <div style="min-height: 16px; font-size: 12px; color: #5f5f5f; text-align: center">{{ p.spot }}</div>
+            <button type="button" onClick="{{ p.back }}" style="width: 100%; min-height: 44px; border-radius: 12px; border: 1px solid #161616; background: #ffffff; font-size: 13px; cursor: pointer">Back on #{{ p.num }}</button>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ hasLaundry }}" hint-placeholder-val="{{ true }}">
+        <button type="button" onClick="{{ allClean }}" style="align-self: flex-start; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #161616; background: #161616; color: #ffffff; font-size: 14px; cursor: pointer">Everything is back</button>
+      </sc-if>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isSize }}" hint-placeholder-val="{{ false }}">
+    <section aria-label="My size" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 32px; padding: 28px; border-radius: 28px; background: rgba(255,255,255,.72); box-shadow: 0 24px 60px rgba(70,50,30,.10), inset 0 0 0 1px rgba(255,255,255,.9)">
+      <div style="min-width: 0">
+        <div role="img" aria-label="{{ outfitLabel }}" style="position: relative; width: {{ bm.w }}px; height: {{ bm.h }}px">
+  <div aria-hidden="true" style="position: absolute; left: 50%; bottom: -10px; width: 86%; height: 28px; transform: translateX(-50%); background: radial-gradient(ellipse at 50% 50%, rgba(40,28,16,.36), rgba(40,28,16,0) 70%)"></div>
+          <div style="position: absolute; left: 0; top: 0; width: 270px; height: 614px; display: {{ bm.imgs }}">
+            <sc-for list="{{ layers }}" as="layer" hint-placeholder-count="10">
+              <img class="m" alt="" src="{{ layer.src }}" style="position: absolute; left: 0; top: 0; width: 270px; height: 614px; opacity: {{ layer.opacity }}; transform: translateY({{ layer.lift }}px); transition: opacity 0.3s ease, transform 0.3s ease">
+            </sc-for>
+          </div>
+<canvas data-fig="size" style="display: {{ bm.cv }}; position: absolute; left: 0; top: 0; width: {{ bm.w }}px; height: {{ bm.h }}px"></canvas>
+        </div>
+      </div>
+      <div style="flex: 0 1 380px; min-width: 260px; display: flex; flex-direction: column; gap: 18px">
+        <div>
+          <h2 style="margin: 0 0 4px; font-size: 21px; font-weight: 700; letter-spacing: -0.02em">Your mannequin</h2>
+          <p style="margin: 0; font-size: 14px; color: #5f5f5f">Set this once when you make your profile. Every outfit in the app is shown on it. 100% is the standard mannequin.</p>
+        </div>
+        <sc-for list="{{ sliders }}" as="sl" hint-placeholder-count="6">
+          <label style="display: flex; flex-direction: column; gap: 2px; font-size: 14px; font-weight: 500">
+            <span style="display: flex; justify-content: space-between"><span>{{ sl.label }}</span><output>{{ sl.text }}</output></span>
+            <input type="range" min="{{ sl.min }}" max="{{ sl.max }}" step="1" value="{{ sl.value }}" onChange="{{ sl.set }}" style="width: 100%; height: 44px; margin: 0">
+          </label>
+        </sc-for>
+        <button type="button" onClick="{{ sizeReset }}" style="align-self: flex-start; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #d9d5cf; background: #ffffff; font-size: 14px; cursor: pointer">Back to the standard mannequin</button>
+        <p style="margin: 0; font-size: 13px; color: #5f5f5f">The clothes stretch with the body, so this shows your proportions. It does not show whether a piece is loose or tight on you. Put something on in the Closet tab to see it here.</p>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isAdd }}" hint-placeholder-val="{{ false }}">
+    <section aria-label="Add a piece" style="max-width: 520px; box-sizing: border-box; width: 100%; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 28px; border-radius: 28px; background: rgba(255,255,255,.72); box-shadow: 0 24px 60px rgba(70,50,30,.10), inset 0 0 0 1px rgba(255,255,255,.9)">
+      <h2 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em">Add a piece from one photo</h2>
+      <p style="margin: 0; font-size: 14px; color: #5f5f5f; text-align: center">The finished product would take your photo, remove the background and guess the type and colour for you to confirm. That is not built yet, so this preview uses a sample photo.</p>
+      <sc-if value="{{ canAdd }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%">
+          <sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{ usePhoto }}" style="width: 100%; height: 220px; border: 2px dashed #cfc9c0; border-radius: 14px; background: #fbfaf8; font-size: 15px; cursor: pointer">Use the sample photo</button>
+          </sc-if>
+          <sc-if value="{{ hasPhoto }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%">
+              <img alt="Burgundy crewneck" src="{{ samplePhoto }}" style="width: 200px; height: 300px">
+              <label style="display: flex; flex-direction: column; gap: 4px; width: 100%; font-size: 13px; color: #5f5f5f">Name
+                <input type="text" value="{{ addName }}" onChange="{{ setAddName }}" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #d9d5cf; border-radius: 12px; font: 14px Inter, system-ui, sans-serif">
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 4px; width: 100%; font-size: 13px; color: #5f5f5f">Type
+                <select value="{{ addType }}" onChange="{{ setAddType }}" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #d9d5cf; border-radius: 12px; background: #ffffff; font: 14px Inter, system-ui, sans-serif">
+                  <option value="top">Top (worn as the inner layer)</option>
+                  <option value="outer">Outer layer (jacket, hoodie, cardigan)</option>
+                  <option value="bottom" disabled>Bottom (needs a pants photo)</option>
+                  <option value="hat" disabled>Hat (needs a hat photo)</option>
+                  <option value="shoes" disabled>Shoes (needs a shoe photo)</option>
+                </select>
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 4px; width: 100%; font-size: 13px; color: #5f5f5f">Colour
+                <select value="{{ addColour }}" onChange="{{ setAddColour }}" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #d9d5cf; border-radius: 12px; background: #ffffff; font: 14px Inter, system-ui, sans-serif">
+                  <option value="Black">Black</option><option value="White">White</option><option value="Grey">Grey</option><option value="Navy">Navy</option><option value="Blue">Blue</option><option value="Green">Green</option><option value="Brown">Brown</option><option value="Burgundy">Burgundy</option><option value="Other">Other</option>
+                </select>
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 4px; width: 100%; font-size: 13px; color: #5f5f5f">Hanger number
+                <input type="number" min="1" max="50" value="{{ addNum }}" onChange="{{ setAddNum }}" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #d9d5cf; border-radius: 12px; font: 14px Inter, system-ui, sans-serif">
+              </label>
+              <button type="button" onClick="{{ addPiece }}" style="width: 100%; min-height: 44px; border-radius: 999px; border: 1px solid #161616; background: #161616; color: #ffffff; font-size: 14px; cursor: pointer">Hang it up</button>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ added }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; font-size: 14px; text-align: center">The sample is in your closet. Use Reset preview below to try this again.</p>
+      </sc-if>
+    </section>
+  </sc-if>
+
+  <footer style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; padding-top: 8px; font-size: 12px; color: #5f5f5f">
+    <span>Preview with sample clothes; some are recoloured copies. Changes are saved in this browser only.</span>
+    <button type="button" onClick="{{ reset }}" style="min-height: 44px; padding: 0 14px; border: 1px solid #d9d5cf; border-radius: 999px; background: #ffffff; font-size: 12px; cursor: pointer">Reset preview</button>
+  </footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+// Your closet: 21 real pieces from the photo set, plus a sample cap and sneakers.
+const BODY = "./img/2ab275482f59b82fa9f83e374e2472e3.webp";
+const SAMPLE = 'crew_burgundy';
+const HEAD = './img/946d380ce85bc7fabf7bc33339fdba13.webp';
+const HEAD_DEEP = './img/d22a18a392f6d1c10ab47b1524138f66.webp';
+const GEO = {"crew":{"f":{"x":-92.0,"y":1.9,"w":183.6,"h":274.6,"o":92.0},"m":{"x":-93.2,"y":7.4,"w":185.3,"h":277.9,"o":93.2},"s":{"x":-91.6,"y":3.7,"w":183.6,"h":274.6,"o":91.6},"width":[54.4,130.0,176.8]},"cardigan_black":{"f":{"x":-94.4,"y":-5.3,"w":184.3,"h":276.5,"o":94.4},"m":{"x":-93.9,"y":-4.9,"w":184.3,"h":276.5,"o":93.9},"s":{"x":-93.9,"y":-5.1,"w":184.3,"h":276.5,"o":93.9},"width":[65.7,139.7,162.9]},"jacket_ivory":{"f":{"x":-94.6,"y":-4.0,"w":184.3,"h":276.5,"o":94.6},"m":{"x":-95.3,"y":-3.5,"w":184.3,"h":276.5,"o":95.3},"s":{"x":-93.3,"y":-4.0,"w":184.3,"h":276.5,"o":93.3},"width":[52.7,140.8,171.0]},"track_obsidian":{"f":{"x":-94.8,"y":-4.7,"w":184.3,"h":276.5,"o":94.8},"m":{"x":-94.8,"y":-4.4,"w":184.3,"h":276.5,"o":94.8},"s":{"x":-92.8,"y":-4.5,"w":184.3,"h":276.5,"o":92.8},"width":[54.2,152.3,167.9]},"oxford_blue":{"f":{"x":-97.4,"y":-4.9,"w":189.4,"h":284.2,"o":97.4},"m":{"x":-97.4,"y":-4.5,"w":189.4,"h":284.2,"o":97.4},"s":{"x":-97.0,"y":-5.1,"w":189.4,"h":284.2,"o":97.0},"width":[69.0,150.8,175.6]},"waffle_cream":{"f":{"x":-97.4,"y":-5.6,"w":189.4,"h":284.2,"o":97.4},"m":{"x":-96.7,"y":-5.6,"w":189.4,"h":284.2,"o":96.7},"s":{"x":-97.4,"y":-5.8,"w":189.4,"h":284.2,"o":97.4},"width":[45.0,137.5,169.8]},"fuzzy_brown":{"f":{"x":-97.5,"y":-5.6,"w":189.4,"h":284.2,"o":97.5},"m":{"x":-96.4,"y":-5.2,"w":189.4,"h":284.2,"o":96.4},"s":{"x":-97.8,"y":-4.5,"w":189.4,"h":284.2,"o":97.8},"width":[52.7,131.5,170.4]},"cable_cream":{"f":{"x":-97.9,"y":-5.2,"w":189.4,"h":284.2,"o":97.9},"m":{"x":-97.8,"y":-4.7,"w":189.4,"h":284.2,"o":97.8},"s":{"x":-95.0,"y":-5.1,"w":189.4,"h":284.2,"o":95.0},"width":[40.1,140.6,165.4]},"poplin_black":{"f":{"x":-97.7,"y":-4.7,"w":189.4,"h":284.2,"o":97.7},"m":{"x":-97.7,"y":-4.7,"w":189.4,"h":284.2,"o":97.7},"s":{"x":-94.5,"y":-4.1,"w":189.4,"h":284.2,"o":94.5},"width":[73.1,130.9,172.2]},"polo_navy":{"f":{"x":-98.8,"y":-4.5,"w":189.4,"h":284.2,"o":98.8},"m":{"x":-97.6,"y":-3.9,"w":189.4,"h":284.2,"o":97.6},"s":{"x":-97.2,"y":-3.8,"w":189.4,"h":284.2,"o":97.2},"width":[52.2,128.8,172.2]},"ribbed_black":{"f":{"x":-97.1,"y":-5.8,"w":189.4,"h":284.2,"o":97.1},"m":{"x":-97.1,"y":-5.4,"w":189.4,"h":284.2,"o":97.1},"s":{"x":-96.6,"y":-5.4,"w":189.4,"h":284.2,"o":96.6},"width":[52.2,121.4,158.9]},"ribbed_vetiver":{"f":{"x":-97.4,"y":-4.7,"w":189.4,"h":284.2,"o":97.4},"m":{"x":-97.2,"y":-3.8,"w":189.4,"h":284.2,"o":97.2},"s":{"x":-94.7,"y":-4.5,"w":189.4,"h":284.2,"o":94.7},"width":[38.5,125.6,161.1]},"augusta_green":{"f":{"x":-96.7,"y":-6.2,"w":189.4,"h":284.2,"o":96.7},"m":{"x":-96.8,"y":-5.6,"w":189.4,"h":284.2,"o":96.8},"s":{"x":-95.9,"y":-5.8,"w":189.4,"h":284.2,"o":95.9},"width":[46.6,126.7,158.2]},"showzero_red":{"f":{"x":-99.1,"y":-4.5,"w":189.4,"h":284.2,"o":99.1},"m":{"x":-97.7,"y":-3.9,"w":189.4,"h":284.2,"o":97.7},"s":{"x":-97.1,"y":-3.6,"w":189.4,"h":284.2,"o":97.1},"width":[50.1,127.3,173.3]},"gapapc_black":{"f":{"x":-97.0,"y":-5.8,"w":189.4,"h":284.2,"o":97.0},"m":{"x":-96.7,"y":-5.4,"w":189.4,"h":284.2,"o":96.7},"s":{"x":-94.4,"y":-6.2,"w":189.4,"h":284.2,"o":94.4},"width":[51.2,128.0,167.2]},"hoodie_acid":{"f":{"x":-95.5,"y":-4.4,"w":184.3,"h":276.5,"o":95.5},"m":{"x":-95.5,"y":-4.2,"w":184.3,"h":276.5,"o":95.5},"s":{"x":-95.2,"y":-4.4,"w":184.3,"h":276.5,"o":95.2},"width":[62.5,151.7,172.4]},"katin_brown":{"f":{"x":-98.0,"y":-4.9,"w":189.4,"h":284.2,"o":98.0},"m":{"x":-97.6,"y":-4.5,"w":189.4,"h":284.2,"o":97.6},"s":{"x":-97.2,"y":-4.5,"w":189.4,"h":284.2,"o":97.2},"width":[32.0,130.8,177.2]},"katin_black":{"f":{"x":-98.8,"y":-4.5,"w":189.4,"h":284.2,"o":98.8},"m":{"x":-98.6,"y":-5.1,"w":189.4,"h":284.2,"o":98.6},"s":{"x":-98.9,"y":-4.5,"w":189.4,"h":284.2,"o":98.9},"width":[37.6,130.2,171.7]},"shetland_green":{"f":{"x":-100.1,"y":-3.0,"w":189.4,"h":284.2,"o":100.1},"m":{"x":-99.1,"y":-3.0,"w":189.4,"h":284.2,"o":99.1},"s":{"x":-100.0,"y":-2.6,"w":189.4,"h":284.2,"o":100.0},"width":[26.8,120.6,175.8]},"souffle_gray":{"f":{"x":-98.2,"y":-4.5,"w":189.4,"h":284.2,"o":98.2},"m":{"x":-98.0,"y":-3.9,"w":189.4,"h":284.2,"o":98.0},"s":{"x":-98.3,"y":-4.3,"w":189.4,"h":284.2,"o":98.3},"width":[29.6,130.1,174.5]},"polo_purple":{"f":{"x":-98.8,"y":-4.5,"w":189.4,"h":284.2,"o":98.8},"m":{"x":-98.0,"y":-4.1,"w":189.4,"h":284.2,"o":98.0},"s":{"x":-97.3,"y":-3.9,"w":189.4,"h":284.2,"o":97.3},"width":[49.8,127.8,171.9]},"zara_puffer":{"f":{"x":-115.6,"y":-13.9,"w":221.2,"h":331.8,"o":115.6},"m":{"x":-115.7,"y":-13.4,"w":221.2,"h":331.8,"o":115.7},"s":{"x":-115.2,"y":-12.8,"w":221.2,"h":331.8,"o":115.2},"width":[83.8,173.7,207.1]},"goose_gray":{"f":{"x":-94.3,"y":-3.1,"w":184.3,"h":276.5,"o":94.3},"m":{"x":-94.3,"y":-3.1,"w":184.3,"h":276.5,"o":94.3},"s":{"x":-94.2,"y":-2.7,"w":184.3,"h":276.5,"o":94.2},"width":[89.6,134.6,177.1]},"polo_white":{"f":{"x":-95.7,"y":-14.7,"w":189.4,"h":284.2,"o":95.7},"m":{"x":-95.4,"y":-14.7,"w":189.4,"h":284.2,"o":95.4},"s":{"x":-95.8,"y":-14.7,"w":189.4,"h":284.2,"o":95.8},"width":[50.1,115.6,149.5]},"polo_black":{"f":{"x":-95.6,"y":-33.5,"w":189.4,"h":284.2,"o":95.6},"m":{"x":-95.3,"y":-33.5,"w":189.4,"h":284.2,"o":95.3},"s":{"x":-94.7,"y":-34.1,"w":189.4,"h":284.2,"o":94.7},"width":[26.1,114.3,133.0]},"mango_navy":{"f":{"x":-97.6,"y":-8.6,"w":189.4,"h":284.2,"o":97.6},"m":{"x":-97.7,"y":-8.4,"w":189.4,"h":284.2,"o":97.7},"s":{"x":-96.1,"y":-8.0,"w":189.4,"h":284.2,"o":96.1},"width":[32.7,143.6,157.1]},"atom_hoody":{"f":{"x":-94.3,"y":-12.6,"w":184.3,"h":276.5,"o":94.3},"m":{"x":-94.6,"y":-12.3,"w":184.3,"h":276.5,"o":94.6},"s":{"x":-93.9,"y":-12.5,"w":184.3,"h":276.5,"o":93.9},"width":[59.6,134.1,145.1]},"nike_fleece":{"f":{"x":-95.1,"y":-24.7,"w":189.4,"h":284.2,"o":95.1},"m":{"x":-95.3,"y":-24.3,"w":189.4,"h":284.2,"o":95.3},"s":{"x":-94.7,"y":-23.9,"w":189.4,"h":284.2,"o":94.7},"width":[34.0,136.0,156.5]},"skrillex_tee":{"f":{"x":-95.6,"y":-17.4,"w":189.4,"h":284.2,"o":95.6},"m":{"x":-95.7,"y":-17.4,"w":189.4,"h":284.2,"o":95.7},"s":{"x":-94.7,"y":-16.3,"w":189.4,"h":284.2,"o":94.7},"width":[18.9,119.7,156.0]},"drake_tee":{"f":{"x":-95.7,"y":-13.0,"w":189.4,"h":284.2,"o":95.7},"m":{"x":-96.0,"y":-12.5,"w":189.4,"h":284.2,"o":96.0},"s":{"x":-96.0,"y":-12.8,"w":189.4,"h":284.2,"o":96.0},"width":[32.0,124.7,156.5]},"sweat_chrome":{"f":{"x":-121.7,"y":-8.1,"w":238.6,"h":357.9,"o":121.7},"m":{"x":-120.9,"y":-7.2,"w":238.6,"h":357.9,"o":120.9},"s":{"x":-118.8,"y":-7.7,"w":238.6,"h":357.9,"o":118.8},"width":[40.3,104.6,124.9]},"jw_offwhite":{"f":{"x":-123.0,"y":-10.7,"w":238.6,"h":357.9,"o":123.0},"m":{"x":-121.3,"y":-9.3,"w":238.6,"h":357.9,"o":121.3},"s":{"x":-121.7,"y":-10.2,"w":238.6,"h":357.9,"o":121.7},"width":[41.7,105.1,121.9]},"express_brown":{"f":{"x":-120.8,"y":-1.4,"w":238.6,"h":357.9,"o":120.8},"m":{"x":-120.7,"y":-0.7,"w":238.6,"h":357.9,"o":120.7},"s":{"x":-119.9,"y":-1.1,"w":238.6,"h":357.9,"o":119.9},"width":[40.1,103.9,127.0]},"toteme_blue":{"f":{"x":-120.9,"y":-6.3,"w":238.6,"h":357.9,"o":120.9},"m":{"x":-120.9,"y":-5.1,"w":238.6,"h":357.9,"o":120.9},"s":{"x":-119.3,"y":-6.0,"w":238.6,"h":357.9,"o":119.3},"width":[32.9,118.6,141.4]},"susclude_black":{"f":{"x":-122.3,"y":2.8,"w":238.6,"h":357.9,"o":122.3},"m":{"x":-121.9,"y":3.3,"w":238.6,"h":357.9,"o":121.9},"s":{"x":-122.6,"y":2.8,"w":238.6,"h":357.9,"o":122.6},"width":[39.8,98.1,122.3]},"l541_indigo":{"f":{"x":-122.0,"y":5.4,"w":238.6,"h":357.9,"o":122.0},"m":{"x":-122.0,"y":5.4,"w":238.6,"h":357.9,"o":122.0},"s":{"x":-120.3,"y":5.1,"w":238.6,"h":357.9,"o":120.3},"width":[49.4,99.3,135.8]},"dickies_natural":{"f":{"x":-120.2,"y":-12.8,"w":238.6,"h":357.9,"o":120.2},"m":{"x":-120.2,"y":5.1,"w":238.6,"h":357.9,"o":120.2},"s":{"x":-120.2,"y":-12.8,"w":238.6,"h":357.9,"o":120.2},"width":[49.4,107.4,118.1]},"alo_trouser":{"f":{"x":-120.5,"y":-11.2,"w":238.6,"h":357.9,"o":120.5},"m":{"x":-120.2,"y":3.5,"w":238.6,"h":357.9,"o":120.2},"s":{"x":-120.9,"y":3.3,"w":238.6,"h":357.9,"o":120.9},"width":[52.9,123.5,134.7]},"l569_charcoal":{"f":{"x":-121.9,"y":-1.1,"w":238.6,"h":357.9,"o":121.9},"m":{"x":-121.9,"y":-0.4,"w":238.6,"h":357.9,"o":121.9},"s":{"x":-121.2,"y":-1.4,"w":238.6,"h":357.9,"o":121.2},"width":[40.5,103.5,133.5]}};
+const ITEMS = {"crew_burgundy":{"name":"Burgundy crewneck","slot":"top","geo":"crew","front":"./img/9e58189808176c2333d9603932f93e60.webp","side":"./img/0fe52ae95f6a1fba3246abf7974cfaee.webp","mid":"./img/41b17aefddc838097ca9558469e63c85.webp","img":"./img/7dc542ff903216eb6d0d6fa3978b42f7.webp","under":"./img/d765ed9477f0b3c779984b432cb08ae7.webp","back":"./img/2b40af606ca74cf1873358dbc950aa9d.webp"},"cardigan_black":{"name":"Needles fleece cardigan","slot":"outer","geo":"cardigan_black","front":"./img/cardigan_black_f.webp","side":"./img/cardigan_black_s.webp","mid":"./img/cardigan_black_m.webp","img":"./img/cardigan_black_worn.webp"},"jacket_ivory":{"name":"Alo fleece zip jacket","slot":"outer","geo":"jacket_ivory","front":"./img/jacket_ivory_f.webp","side":"./img/jacket_ivory_s.webp","mid":"./img/jacket_ivory_m.webp","img":"./img/jacket_ivory_worn.webp"},"track_obsidian":{"name":"NikeSKIMS track jacket","slot":"outer","geo":"track_obsidian","front":"./img/track_obsidian_f.webp","side":"./img/track_obsidian_s.webp","mid":"./img/track_obsidian_m.webp","img":"./img/track_obsidian_worn.webp"},"oxford_blue":{"name":"Ralph Lauren oxford shirt","slot":"top","geo":"oxford_blue","front":"./img/oxford_blue_f.webp","side":"./img/oxford_blue_s.webp","mid":"./img/oxford_blue_m.webp","img":"./img/oxford_blue_worn.webp","under":"./img/oxford_blue_under.webp","collar":true},"waffle_cream":{"name":"Roots waffle long sleeve","slot":"top","geo":"waffle_cream","front":"./img/waffle_cream_f.webp","side":"./img/waffle_cream_s.webp","mid":"./img/waffle_cream_m.webp","img":"./img/waffle_cream_worn.webp","under":"./img/waffle_cream_under.webp"},"fuzzy_brown":{"name":"Oak+Fort fuzzy knit","slot":"top","geo":"fuzzy_brown","front":"./img/fuzzy_brown_f.webp","side":"./img/fuzzy_brown_s.webp","mid":"./img/fuzzy_brown_m.webp","img":"./img/fuzzy_brown_worn.webp","under":"./img/fuzzy_brown_under.webp"},"cable_cream":{"name":"Ralph Lauren cable knit","slot":"top","geo":"cable_cream","front":"./img/cable_cream_f.webp","side":"./img/cable_cream_s.webp","mid":"./img/cable_cream_m.webp","img":"./img/cable_cream_worn.webp","under":"./img/cable_cream_under.webp"},"poplin_black":{"name":"Givenchy poplin shirt","slot":"top","geo":"poplin_black","front":"./img/poplin_black_f.webp","side":"./img/poplin_black_s.webp","mid":"./img/poplin_black_m.webp","img":"./img/poplin_black_worn.webp","under":"./img/poplin_black_under.webp","collar":true},"polo_navy":{"name":"lululemon patterned polo","slot":"top","geo":"polo_navy","front":"./img/polo_navy_f.webp","side":"./img/polo_navy_s.webp","mid":"./img/polo_navy_m.webp","img":"./img/polo_navy_worn.webp","under":"./img/polo_navy_under.webp","collar":true},"ribbed_black":{"name":"Oak+Fort ribbed polo","slot":"top","geo":"ribbed_black","front":"./img/ribbed_black_f.webp","side":"./img/ribbed_black_s.webp","mid":"./img/ribbed_black_m.webp","img":"./img/ribbed_black_worn.webp","under":"./img/ribbed_black_under.webp","collar":true},"ribbed_vetiver":{"name":"Oak+Fort ribbed polo","slot":"top","geo":"ribbed_vetiver","front":"./img/ribbed_vetiver_f.webp","side":"./img/ribbed_vetiver_s.webp","mid":"./img/ribbed_vetiver_m.webp","img":"./img/ribbed_vetiver_worn.webp","under":"./img/ribbed_vetiver_under.webp","collar":true},"augusta_green":{"name":"NOCTA Augusta crew","slot":"top","geo":"augusta_green","front":"./img/augusta_green_f.webp","side":"./img/augusta_green_s.webp","mid":"./img/augusta_green_m.webp","img":"./img/augusta_green_worn.webp","under":"./img/augusta_green_under.webp"},"showzero_red":{"name":"lululemon patterned polo","slot":"top","geo":"showzero_red","front":"./img/showzero_red_f.webp","side":"./img/showzero_red_s.webp","mid":"./img/showzero_red_m.webp","img":"./img/showzero_red_worn.webp","under":"./img/showzero_red_under.webp","collar":true},"gapapc_black":{"name":"GAP x A.P.C. sweatshirt","slot":"top","geo":"gapapc_black","front":"./img/gapapc_black_f.webp","side":"./img/gapapc_black_s.webp","mid":"./img/gapapc_black_m.webp","img":"./img/gapapc_black_worn.webp","under":"./img/gapapc_black_under.webp"},"hoodie_acid":{"name":"DXSHCV acid wash hoodie","slot":"outer","geo":"hoodie_acid","front":"./img/hoodie_acid_f.webp","side":"./img/hoodie_acid_s.webp","mid":"./img/hoodie_acid_m.webp","img":"./img/hoodie_acid_worn.webp"},"katin_brown":{"name":"Katin Swell sweater","slot":"top","geo":"katin_brown","front":"./img/katin_brown_f.webp","side":"./img/katin_brown_s.webp","mid":"./img/katin_brown_m.webp","img":"./img/katin_brown_worn.webp","under":"./img/katin_brown_under.webp"},"katin_black":{"name":"Katin Swell sweater","slot":"top","geo":"katin_black","front":"./img/katin_black_f.webp","side":"./img/katin_black_s.webp","mid":"./img/katin_black_m.webp","img":"./img/katin_black_worn.webp","under":"./img/katin_black_under.webp"},"shetland_green":{"name":"Le 31 Shetland sweater","slot":"top","geo":"shetland_green","front":"./img/shetland_green_f.webp","side":"./img/shetland_green_s.webp","mid":"./img/shetland_green_m.webp","img":"./img/shetland_green_worn.webp","under":"./img/shetland_green_under.webp"},"souffle_gray":{"name":"Uniqlo JW Anderson sweater","slot":"top","geo":"souffle_gray","front":"./img/souffle_gray_f.webp","side":"./img/souffle_gray_s.webp","mid":"./img/souffle_gray_m.webp","img":"./img/souffle_gray_worn.webp","under":"./img/souffle_gray_under.webp"},"polo_purple":{"name":"lululemon patterned polo","slot":"top","geo":"polo_purple","front":"./img/polo_purple_f.webp","side":"./img/polo_purple_s.webp","mid":"./img/polo_purple_m.webp","img":"./img/polo_purple_worn.webp","under":"./img/polo_purple_under.webp","collar":true},"zara_puffer":{"name":"Zara faux leather puffer","slot":"outer","geo":"zara_puffer","front":"./img/zara_puffer_f.webp","side":"./img/zara_puffer_s.webp","mid":"./img/zara_puffer_m.webp","img":"./img/zara_puffer_worn.webp"},"goose_gray":{"name":"Canada Goose Sterling puffer","slot":"outer","geo":"goose_gray","front":"./img/goose_gray_f.webp","side":"./img/goose_gray_s.webp","mid":"./img/goose_gray_m.webp","img":"./img/goose_gray_worn.webp"},"polo_white":{"name":"Ralph Lauren long sleeve polo","slot":"top","geo":"polo_white","front":"./img/polo_white_f.webp","side":"./img/polo_white_s.webp","mid":"./img/polo_white_m.webp","img":"./img/polo_white_worn.webp","under":"./img/polo_white_under.webp","collar":true},"polo_black":{"name":"Ralph Lauren long sleeve polo","slot":"top","geo":"polo_black","front":"./img/polo_black_f.webp","side":"./img/polo_black_s.webp","mid":"./img/polo_black_m.webp","img":"./img/polo_black_worn.webp","under":"./img/polo_black_under.webp","collar":true},"mango_navy":{"name":"Mango wool cable knit","slot":"top","geo":"mango_navy","front":"./img/mango_navy_f.webp","side":"./img/mango_navy_s.webp","mid":"./img/mango_navy_m.webp","img":"./img/mango_navy_worn.webp","under":"./img/mango_navy_under.webp"},"atom_hoody":{"name":"Arc'teryx Atom hoody","slot":"outer","geo":"atom_hoody","front":"./img/atom_hoody_f.webp","side":"./img/atom_hoody_s.webp","mid":"./img/atom_hoody_m.webp","img":"./img/atom_hoody_worn.webp"},"nike_fleece":{"name":"Nike fleece crewneck","slot":"top","geo":"nike_fleece","front":"./img/nike_fleece_f.webp","side":"./img/nike_fleece_s.webp","mid":"./img/nike_fleece_m.webp","img":"./img/nike_fleece_worn.webp","under":"./img/nike_fleece_under.webp"},"skrillex_tee":{"name":"Skrillex Civic Center tee","slot":"top","geo":"skrillex_tee","front":"./img/skrillex_tee_f.webp","side":"./img/skrillex_tee_s.webp","mid":"./img/skrillex_tee_m.webp","img":"./img/skrillex_tee_worn.webp","under":"./img/skrillex_tee_under.webp"},"drake_tee":{"name":"Drake I Like What Drake Likes tee","slot":"top","geo":"drake_tee","front":"./img/drake_tee_f.webp","side":"./img/drake_tee_s.webp","mid":"./img/drake_tee_m.webp","img":"./img/drake_tee_worn.webp","under":"./img/drake_tee_under.webp"},"sweat_chrome":{"name":"Aritzia wide sweatpants","slot":"bottom","geo":"sweat_chrome","front":"./img/sweat_chrome_f.webp","side":"./img/sweat_chrome_s.webp","mid":"./img/sweat_chrome_m.webp","img":"./img/sweat_chrome_worn.webp"},"jw_offwhite":{"name":"JW Anderson straight jeans","slot":"bottom","geo":"jw_offwhite","front":"./img/jw_offwhite_f.webp","side":"./img/jw_offwhite_s.webp","mid":"./img/jw_offwhite_m.webp","img":"./img/jw_offwhite_worn.webp"},"express_brown":{"name":"Express baggy dress pants","slot":"bottom","geo":"express_brown","front":"./img/express_brown_f.webp","side":"./img/express_brown_s.webp","mid":"./img/express_brown_m.webp","img":"./img/express_brown_worn.webp"},"toteme_blue":{"name":"Toteme twisted seam denim","slot":"bottom","geo":"toteme_blue","front":"./img/toteme_blue_f.webp","side":"./img/toteme_blue_s.webp","mid":"./img/toteme_blue_m.webp","img":"./img/toteme_blue_worn.webp"},"susclude_black":{"name":"Susclude pleated pants","slot":"bottom","geo":"susclude_black","front":"./img/susclude_black_f.webp","side":"./img/susclude_black_s.webp","mid":"./img/susclude_black_m.webp","img":"./img/susclude_black_worn.webp"},"l541_indigo":{"name":"Levi's 541 taper jeans","slot":"bottom","geo":"l541_indigo","front":"./img/l541_indigo_f.webp","side":"./img/l541_indigo_s.webp","mid":"./img/l541_indigo_m.webp","img":"./img/l541_indigo_worn.webp"},"dickies_natural":{"name":"Dickies double knee painters","slot":"bottom","geo":"dickies_natural","front":"./img/dickies_natural_f.webp","side":"./img/dickies_natural_s.webp","mid":"./img/dickies_natural_m.webp","img":"./img/dickies_natural_worn.webp"},"alo_trouser":{"name":"Alo suit up trousers","slot":"bottom","geo":"alo_trouser","front":"./img/alo_trouser_f.webp","side":"./img/alo_trouser_s.webp","mid":"./img/alo_trouser_m.webp","img":"./img/alo_trouser_worn.webp"},"l569_charcoal":{"name":"Levi's 569 loose jeans","slot":"bottom","geo":"l569_charcoal","front":"./img/l569_charcoal_f.webp","side":"./img/l569_charcoal_s.webp","mid":"./img/l569_charcoal_m.webp","img":"./img/l569_charcoal_worn.webp"},"hat_yankees_brown":{"name":"Yankees brown cap","slot":"hat","acc":1,"front":"./img/hat_yankees_brown_f.webp","img":"./img/hat_yankees_brown_worn.webp"},"hat_yankees_navy":{"name":"Yankees navy cap","slot":"hat","acc":1,"front":"./img/hat_yankees_navy_f.webp","img":"./img/hat_yankees_navy_worn.webp"},"hat_clb_white":{"name":"Nike x Drake CLB","slot":"hat","acc":1,"front":"./img/hat_clb_white_f.webp","img":"./img/hat_clb_white_worn.webp"},"shoes_mm_black":{"name":"Margiela black","slot":"shoes","acc":1,"front":"./img/shoes_mm_black_f.webp","img":"./img/shoes_mm_black_worn.webp"},"shoes_mm_white":{"name":"Margiela white","slot":"shoes","acc":1,"front":"./img/shoes_mm_white_f.webp","img":"./img/shoes_mm_white_worn.webp"},"shoes_alo_trail":{"name":"Alo trail shoes","slot":"shoes","acc":1,"front":"./img/shoes_alo_trail_f.webp","img":"./img/shoes_alo_trail_worn.webp"},"boots_blundstone":{"name":"Blundstone 1901","slot":"shoes","acc":1,"front":"./img/boots_blundstone_f.webp","img":"./img/boots_blundstone_worn.webp"},"clogs_birkenstock":{"name":"Birkenstock Boston","slot":"shoes","acc":1,"front":"./img/clogs_birkenstock_f.webp","img":"./img/clogs_birkenstock_worn.webp"}};
+const KEY = 'closet-app-preview-v2';
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const SLOTS = [['hat', 'Hat'], ['outer', 'Outer'], ['top', 'Top'], ['bottom', 'Bottom'], ['shoes', 'Shoes']];
+const GLOW = 'drop-shadow(0 0 2px rgba(214,66,14,0.95)) drop-shadow(0 0 9px rgba(255,120,60,0.7))';
+const NOTHING = { hat: null, outer: null, top: null, bottom: null, shoes: null };
+const LAYER_NAMES = { top: 'Top, inner layer', outer: 'Outer layer', bottom: 'Bottom', hat: 'Hat', shoes: 'Shoes' };
+const COLOURS = {"cardigan_black": "Purple", "jacket_ivory": "Ivory", "track_obsidian": "Obsidian", "oxford_blue": "Blue", "waffle_cream": "Cream", "fuzzy_brown": "Brown", "cable_cream": "Cream", "poplin_black": "Black", "polo_navy": "Blue", "ribbed_black": "Black", "ribbed_vetiver": "Green", "augusta_green": "Green", "showzero_red": "Red", "gapapc_black": "Black", "hoodie_acid": "Black", "katin_brown": "Brown", "katin_black": "Black", "shetland_green": "Green", "souffle_gray": "Grey", "polo_purple": "Purple", "zara_puffer": "Black", "goose_gray": "Grey", "polo_white": "White", "polo_black": "Black", "mango_navy": "Navy", "atom_hoody": "Black", "nike_fleece": "Grey", "skrillex_tee": "Black", "drake_tee": "Green", "sweat_chrome": "Grey", "jw_offwhite": "White", "express_brown": "Brown", "toteme_blue": "Blue", "susclude_black": "Black", "l541_indigo": "Indigo", "dickies_natural": "Natural", "alo_trouser": "Black", "l569_charcoal": "Charcoal", "crew_burgundy": "Burgundy", "hat_yankees_brown": "Brown", "hat_yankees_navy": "Navy", "hat_clb_white": "White", "shoes_mm_black": "Black", "shoes_mm_white": "White", "shoes_alo_trail": "Black", "boots_blundstone": "Black", "clogs_birkenstock": "Tobacco"};
+const BODY_DEFAULT = { cm: 175, sh: 100, wa: 100, hi: 100, to: 100, le: 100 };
+const SLIDERS = [['cm', 'Height', 150, 200], ['sh', 'Shoulders', 88, 115], ['wa', 'Waist', 80, 130], ['hi', 'Hips', 88, 125], ['to', 'Torso length', 88, 115], ['le', 'Leg length', 88, 115]];
+// Body shaping. The mannequin picture is redrawn in thin rows, and each row gets its own width and height.
+const WARP_Y = [0, 298, 758, 1278, 1456];   // top, shoulders, crotch, ankles, soles (rows of the 640x1456 pictures)
+const mix = (a, b, t) => a + (b - a) * t;
+const isDefaultBody = (b) => Object.keys(BODY_DEFAULT).every((k) => b[k] === BODY_DEFAULT[k]);
+const warpFor = (b) => {
+  const u = b.cm / 175, sh = b.sh / 100, wa = b.wa / 100, hi = b.hi / 100, to = b.to / 100, le = b.le / 100;
+  const k = [u, u * to, u * le, u];
+  const out = [0];
+  for (let i = 0; i < 4; i++) out.push(out[i] + (WARP_Y[i + 1] - WARP_Y[i]) * k[i]);
+  const keys = [[0, 1], [258, 1], [298, mix(1, sh, 0.5)], [368, sh], [428, mix(sh, wa, 0.4)], [518, wa], [608, mix(wa, hi, 0.5)], [728, hi], [758, hi], [868, mix(1, hi, 0.6)], [1058, mix(1, hi, 0.25)], [1278, 1], [1456, 1]];
+  let prof = new Float32Array(1457), j = 0;
+  for (let y = 0; y <= 1456; y++) {
+    while (j < keys.length - 2 && y > keys[j + 1][0]) j++;
+    prof[y] = mix(keys[j][1], keys[j + 1][1], (y - keys[j][0]) / (keys[j + 1][0] - keys[j][0]));
+  }
+  for (let pass = 0; pass < 2; pass++) {          // soften the corners between parts
+    const sm = new Float32Array(1457);
+    for (let y = 0; y <= 1456; y++) {
+      let sum = 0, n = 0;
+      for (let d = -20; d <= 20; d++) { const yy = y + d; if (yy >= 0 && yy <= 1456) { sum += prof[yy]; n++; } }
+      sm[y] = sum / n;
+    }
+    prof = sm;
+  }
+  let maxS = 0;
+  for (let y = 0; y <= 1456; y++) maxS = Math.max(maxS, prof[y]);
+  return { u, k, out, prof, maxS, H: out[4], key: Object.keys(BODY_DEFAULT).map((q) => b[q]).join('-') };
+};
+const srcRow = (w, t) => {
+  let i = 0;
+  while (i < 3 && t > w.out[i + 1]) i++;
+  return WARP_Y[i] + (t - w.out[i]) / w.k[i];
+};
+// for each strip of the finished picture: [top, first source row, last source row, width scale]
+const planRows = (w, sd, step) => {
+  const rows = [], H = Math.ceil(w.H * sd);
+  for (let dy = 0; dy < H; dy += step) {
+    const s0 = Math.min(1456, srcRow(w, dy / sd)), s1 = Math.min(1456, srcRow(w, Math.min(H, dy + step) / sd));
+    rows.push([dy, s0, s1, w.prof[Math.round((s0 + s1) / 2)] * w.u]);
+  }
+  return rows;
+};
+// The turn is side view, 45 degree view, front view. All three share one width at every
+// moment, and each cross-fade starts the new view before the old one leaves.
+const TIME = 0.6, FADE = 0.08, LEAD = 0.06;
+const MOVE = 'transform ' + TIME + 's cubic-bezier(.4,0,.2,1)';
+// Seconds at which the eased motion has covered share p of its distance.
+const when = (p) => {
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 30; i++) {
+    const u = (lo + hi) / 2;
+    if (3 * u * u * (1 - u) + u * u * u < p) lo = u; else hi = u;
+  }
+  const u = (lo + hi) / 2;
+  return TIME * (3 * u * (1 - u) * (1 - u) * 0.4 + 3 * u * u * (1 - u) * 0.2 + u * u * u);
+};
+const fade = (delay) => 'opacity ' + FADE + 's linear ' + Math.max(0, delay).toFixed(3) + 's';
+const turn = (on, [sw, mw, fw]) => {
+  const q = (mw - sw) / (fw - sw);
+  const first = q / 2, second = (1 + q) / 2;
+  const at = (p) => when(on ? p : 1 - p);
+  const move = (delay) => MOVE + ', ' + fade(delay) + ', filter 0.25s ease';
+  return {
+    sideScale: (on ? fw / sw : 1).toFixed(3),
+    midScale: ((on ? fw : sw) / mw).toFixed(3),
+    frontScale: (on ? 1 : sw / fw).toFixed(3),
+    sideOpacity: on ? 0 : 1,
+    frontOpacity: on ? 1 : 0,
+    midArrived: on ? 1 : 0,
+    midStaying: on ? 0 : 1,
+    sideMotion: move(on ? at(first) : at(first) - LEAD),
+    midArriveMotion: fade(on ? at(first) - LEAD : at(first)),
+    midMotion: move(on ? at(second) : at(second) - LEAD),
+    frontMotion: move(on ? at(second) - LEAD : at(second))
+  };
+};
+
+const LEGACY = ["cardigan_black", "jacket_ivory", "track_obsidian", "oxford_blue", "waffle_cream", "fuzzy_brown", "cable_cream", "poplin_black", "polo_navy", "ribbed_black", "ribbed_vetiver", "augusta_green", "showzero_red", "gapapc_black", "sweat_chrome", "jw_offwhite", "express_brown", "toteme_blue", "susclude_black", "l541_indigo", "l569_charcoal"];
+const seed = () => ({
+  hang: {"cardigan_black": 1, "jacket_ivory": 2, "track_obsidian": 3, "oxford_blue": 4, "waffle_cream": 5, "fuzzy_brown": 6, "cable_cream": 7, "poplin_black": 8, "polo_navy": 9, "ribbed_black": 10, "ribbed_vetiver": 11, "augusta_green": 12, "showzero_red": 13, "gapapc_black": 14, "hoodie_acid": 15, "katin_brown": 16, "katin_black": 17, "shetland_green": 18, "souffle_gray": 19, "polo_purple": 20, "zara_puffer": 21, "goose_gray": 22, "polo_white": 23, "polo_black": 24, "mango_navy": 25, "atom_hoody": 35, "nike_fleece": 36, "skrillex_tee": 37, "drake_tee": 38, "sweat_chrome": 26, "jw_offwhite": 27, "express_brown": 28, "toteme_blue": 29, "susclude_black": 30, "l541_indigo": 31, "dickies_natural": 33, "alo_trouser": 34, "l569_charcoal": 32},
+  laundry: ['poplin_black'],
+  worn: { ...NOTHING },
+  idle: {"polo_white": 14, "polo_black": 6, "mango_navy": 3, "atom_hoody": 10, "nike_fleece": 7, "skrillex_tee": 2, "drake_tee": 5, "cardigan_black": 4, "jacket_ivory": 2, "track_obsidian": 9, "oxford_blue": 3, "waffle_cream": 1, "fuzzy_brown": 41, "cable_cream": 12, "poplin_black": 5, "polo_navy": 36, "ribbed_black": 8, "ribbed_vetiver": 27, "augusta_green": 2, "showzero_red": 33, "gapapc_black": 6, "sweat_chrome": 1, "jw_offwhite": 11, "express_brown": 7, "toteme_blue": 4, "susclude_black": 52, "l541_indigo": 3, "l569_charcoal": 14, "cap_navy": 6, "shoes_white": 2, "hoodie_acid": 3, "katin_brown": 5, "katin_black": 2, "shetland_green": 19, "souffle_gray": 8, "polo_purple": 14, "zara_puffer": 3, "goose_gray": 25, "dickies_natural": 6, "alo_trouser": 4},
+  wears: {},
+  names: {},
+  slots: {},
+  colours: {},
+  body: { ...BODY_DEFAULT },
+  spots: {},
+  outfits: [
+    { key: 'o1', name: 'Office day', outer: 'track_obsidian', top: 'oxford_blue', bottom: 'express_brown' },
+    { key: 'o2', name: 'Easy Sunday', outer: null, top: 'waffle_cream', bottom: 'sweat_chrome' }
+  ],
+  plan: { Tue: 'o1', Sun: 'o2' }
+});
+
+class Component extends DCLogic {
+  state = { ...seed(), tab: 'closet', active: null, message: '', weather: 'cold', turnNo: 0, draft: '', planning: null, compare: [], spot: null, moving: false, photo: false, addName: 'Burgundy crewneck', addNum: '6', addType: 'top', addColour: 'Burgundy', over: false, removing: null };
+  before = null;
+  touch = false;
+
+  componentDidMount() {
+    try {
+      const kept = JSON.parse(localStorage.getItem(KEY));
+      if (kept && kept.hang) {
+        // pieces added to the closet since this browser last saved: hang them up, but keep what was removed on purpose
+        const known = new Set(kept.known || LEGACY), fresh = seed(), hang = { ...kept.hang }, idle = { ...(kept.idle || {}) }, taken = new Set(Object.values(hang));
+        Object.keys(fresh.hang).forEach((id) => {
+          if (known.has(id) || hang[id]) return;
+          let n = fresh.hang[id];
+          if (taken.has(n)) { n = 1; while (taken.has(n) && n < 50) n++; }
+          hang[id] = n; taken.add(n); idle[id] = fresh.idle[id] || 0;
+        });
+        // drop anything this version no longer has (the old sample cap and sneakers)
+        Object.keys(hang).forEach((id) => { if (!ITEMS[id]) delete hang[id]; });
+        const worn = { ...NOTHING }; Object.keys(worn).forEach((slot) => { const w = kept.worn && kept.worn[slot]; worn[slot] = w && ITEMS[w] ? w : null; });
+        this.setState({ ...kept, hang, idle, worn, laundry: (kept.laundry || []).filter((id) => ITEMS[id]) });
+      }
+      this.schedulePaint();
+    } catch (e) { /* no storage here: start from the sample closet */ }
+  }
+
+  has(id) { return !!(this.state.hang[id] || ITEMS[id].acc); }
+
+  componentDidUpdate() { this.schedulePaint(); }
+  schedulePaint() {
+    if (this.raf || typeof requestAnimationFrame === 'undefined') return;
+    this.raf = requestAnimationFrame(() => { this.raf = 0; this.paintAll(); });
+  }
+  imgFor(src) {
+    const c = this.imgs || (this.imgs = {});
+    if (!c[src]) { const im = new Image(); im.onload = () => this.schedulePaint(); im.src = src; c[src] = im; }
+    return c[src];
+  }
+  paintAll() {
+    if (typeof document === 'undefined') return;
+    const figs = this.figs || {};
+    let busy = false;
+    document.querySelectorAll('canvas[data-fig]').forEach((cv) => {
+      const f = figs[cv.getAttribute('data-fig')];
+      if (f && f.custom) busy = this.paintOne(cv, f) || busy;
+    });
+    if (busy) this.schedulePaint();
+  }
+  // draws one figure row by row so each part of the body gets its own size
+  paintOne(cv, f) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1), sd = f.c0 * dpr, w = f.warp;
+    const W = Math.ceil(640 * w.maxS * w.u * sd), H = Math.ceil(w.H * sd);
+    const now = Date.now(), dt = cv.__t ? Math.min(100, now - cv.__t) : 0;
+    cv.__t = now;
+    const cur = cv.__cur || (cv.__cur = {});
+    let moving = false, ready = '';
+    f.layers.forEach((l) => {
+      const im = this.imgFor(l.src);
+      ready += im.complete && im.naturalWidth ? '1' : '0';
+      if (cur[l.src] === undefined) cur[l.src] = cv.__ok && f.animate ? 0 : l.a;
+      if (cur[l.src] !== l.a) {
+        const step = dt / 280;
+        cur[l.src] = cur[l.src] < l.a ? Math.min(l.a, cur[l.src] + step) : Math.max(l.a, cur[l.src] - step);
+        if (cur[l.src] !== l.a) moving = true;
+      }
+    });
+    const sig = [W, H, w.key, ready, f.layers.map((l) => (cur[l.src] || 0).toFixed(2)).join(',')].join('|');
+    if (sig === cv.__sig) return moving;
+    cv.__sig = sig;
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, W, H);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    const rows = planRows(w, sd, 2);
+    f.layers.forEach((l) => {
+      const a = cur[l.src], im = this.imgFor(l.src);
+      if (!(a > 0.01) || !im.complete || !im.naturalWidth) return;
+      ctx.globalAlpha = a;
+      rows.forEach(([dy, s0, s1, S]) => ctx.drawImage(im, 0, s0, 640, Math.max(0.5, s1 - s0), W / 2 - 318 * S * sd, dy, 640 * S * sd, 3));
+    });
+    ctx.globalAlpha = 1;
+    cv.__ok = true;
+    return moving;
+  }
+
+  // change the closet and remember it
+  keep(patch) {
+    this.setState(patch);
+    const s = { ...this.state, ...patch };
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ known: Object.keys(seed().hang), hang: s.hang, laundry: s.laundry, worn: s.worn, idle: s.idle, wears: s.wears, names: s.names, slots: s.slots, colours: s.colours, body: s.body, spots: s.spots, outfits: s.outfits, plan: s.plan }));
+    } catch (e) { /* preview still works without it */ }
+  }
+
+  rawName(id) { const n = this.state.names[id]; return n === undefined ? ITEMS[id].name : n; }
+  name(id) { return this.rawName(id).trim() || ITEMS[id].name; }
+  slotOf(id) { return this.state.slots[id] || ITEMS[id].slot; }
+  colour(id) { return this.state.colours[id] || COLOURS[id] || ''; }
+  startDrag(e, id) {
+    this.dragId = id;
+    try { e.dataTransfer.setData('text/plain', id); e.dataTransfer.effectAllowed = 'move'; } catch (x) { /* drag still works without it */ }
+  }
+  endDrag() { this.dragId = null; if (this.state.over) this.setState({ over: false }); }
+  num(id) { return this.state.hang[id]; }
+  dirty(id) { return this.state.laundry.indexOf(id) >= 0; }
+  hung() { return Object.keys(this.state.hang).sort((a, b) => this.state.hang[a] - this.state.hang[b]); }
+
+  wear(id) {
+    if (this.dirty(id)) { this.setState({ message: '#' + this.num(id) + ' ' + this.name(id) + ' is in the laundry.' }); return; }
+    const slot = this.slotOf(id);
+    const worn = { ...this.state.worn, [slot]: this.state.worn[slot] === id ? null : id };
+    this.keep({ worn, message: '' });
+  }
+
+  toWash(id) {
+    const worn = { ...this.state.worn };
+    if (worn[this.slotOf(id)] === id) worn[this.slotOf(id)] = null;
+    this.keep({ worn, laundry: this.state.laundry.concat(id), message: '#' + this.num(id) + ' ' + this.name(id) + ' is in the laundry.' });
+  }
+
+  fromWash(id) {
+    this.keep({ laundry: this.state.laundry.filter((x) => x !== id), message: '#' + this.num(id) + ' ' + this.name(id) + ' is back in the closet.' });
+  }
+
+  suggest() {
+    const { weather, turnNo, idle } = this.state;
+    const clean = (slot) => this.hung().filter((id) => this.slotOf(id) === slot && !this.dirty(id))
+      .sort((a, b) => (idle[b] || 0) - (idle[a] || 0));
+    const nth = (list) => list.length ? list[turnNo % list.length] : null;
+    const jacket = weather === 'cold' || (weather === 'mild' && turnNo % 2 === 0);
+    const worn = { ...this.state.worn, outer: jacket ? nth(clean('outer')) : null, top: nth(clean('top')), bottom: nth(clean('bottom')) };
+    const ids = [worn.outer, worn.top, worn.bottom].filter(Boolean);
+    if (!ids.length) { this.setState({ message: 'Nothing clean to suggest. Check the laundry.' }); return; }
+    const oldest = ids.reduce((a, b) => (idle[b] || 0) > (idle[a] || 0) ? b : a);
+    this.keep({ worn, turnNo: turnNo + 1, message: 'Try ' + ids.map((id) => '#' + this.num(id)).join(' + ') + '. You last wore #' + this.num(oldest) + ' ' + (idle[oldest] || 0) + ' days ago.' });
+  }
+
+  // A random idea from what is clean and hanging. Weather decides about the jacket, and two loud colours are not mixed.
+  shuffle() {
+    const { weather, worn: now } = this.state;
+    const pick = (list) => list.length ? list[Math.floor(Math.random() * list.length)] : null;
+    const clean = (slot) => this.hung().filter((id) => this.slotOf(id) === slot && !this.dirty(id));
+    const acc = (slot) => Object.keys(ITEMS).filter((id) => ITEMS[id].acc && this.slotOf(id) === slot && !this.dirty(id));
+    if (!clean('top').length && !clean('bottom').length) { this.setState({ message: 'Nothing clean to shuffle. Check the laundry.' }); return; }
+    const calm = ['black', 'white', 'grey', 'gray', 'navy', 'brown', 'blue', 'beige', 'tan', 'cream', 'ivory', 'obsidian', 'indigo', 'charcoal'];
+    const loud = (id) => id && calm.indexOf(this.colour(id).toLowerCase()) < 0 ? this.colour(id).toLowerCase() : null;
+    const same = (a, b) => SLOTS.every(([k]) => (a[k] || null) === (b[k] || null));
+    let next = null;
+    for (let i = 0; i < 40; i++) {
+      const jacket = weather === 'cold' || (weather === 'mild' && Math.random() < 0.5);
+      const c = { hat: Math.random() < 0.5 ? pick(acc('hat')) : null, outer: jacket ? pick(clean('outer')) : null, top: pick(clean('top')), bottom: pick(clean('bottom')), shoes: pick(acc('shoes')) };
+      const loudOnes = [c.outer, c.top, c.bottom].map(loud).filter(Boolean);
+      if (loudOnes.length > 1 && loudOnes.some((x) => x !== loudOnes[0])) continue;
+      if (c.top && c.bottom && this.colour(c.top) && this.colour(c.top) === this.colour(c.bottom)) continue;
+      next = c;
+      if (!same(c, now)) break;
+    }
+    if (!next) { this.setState({ message: 'Nothing to shuffle with what is clean right now.' }); return; }
+    const ids = [next.outer, next.top, next.bottom].filter(Boolean);
+    this.keep({ worn: next, message: 'Idea: ' + ids.map((id) => '#' + this.num(id)).join(' + ') + (next.hat ? ' with the cap' : '') + '. Shuffle again for another.' });
+  }
+
+  save() {
+    const { worn, outfits, draft } = this.state;
+    if (!SLOTS.some(([k]) => worn[k])) { this.setState({ message: 'Put something on the mannequin first.' }); return; }
+    const same = outfits.find((o) => SLOTS.every(([k]) => (o[k] || null) === (worn[k] || null)));
+    if (same) { this.setState({ message: 'Already saved as ' + same.name + '.' }); return; }
+    const key = 'o' + (outfits.reduce((n, o) => Math.max(n, Number(o.key.slice(1))), 0) + 1);
+    const name = draft.trim() || 'Outfit ' + key.slice(1);
+    this.keep({ outfits: outfits.concat({ key, name, ...worn }), draft: '', message: 'Saved ' + name + '. Plan it in the Planner.' });
+  }
+
+  wore() {
+    const ids = SLOTS.map(([slot]) => this.state.worn[slot]).filter(Boolean);
+    if (!ids.length) { this.setState({ message: 'Put something on the mannequin first.' }); return; }
+    const idle = { ...this.state.idle }, wears = { ...this.state.wears };
+    ids.forEach((id) => { idle[id] = 0; wears[id] = (wears[id] || 0) + 1; });
+    this.keep({ idle, wears, message: 'Logged for today. Press Wash on anything headed for the laundry.' });
+  }
+
+  // every image that can be on the mannequin, back to front, and whether it shows
+  stack(worn) {
+    const under = !!worn.outer;
+    const ids = Object.keys(ITEMS);
+    // a shirt with a collar leaves the neck standing inside it; a crew neck keeps its rim in front of the neck
+    const deep = !worn.top || !!ITEMS[worn.top].collar;
+    const hatSrc = new Set(ids.filter((id) => this.slotOf(id) === 'hat').map((id) => ITEMS[id].img));
+    const order = ['shoes', 'bottom', 'top', 'outer', 'hat'].reduce((all, slot) => all.concat(ids.filter((id) => this.slotOf(id) === slot)), []);
+    const backs = order.slice().reverse().filter((id) => ITEMS[id].back).map((id) => ({ src: ITEMS[id].back, on: worn[this.slotOf(id)] === id }));
+    const fronts = order.reduce((all, id) => {
+      const it = ITEMS[id], slot = this.slotOf(id), on = worn[slot] === id;
+      if (!it.under || slot !== 'top') return all.concat({ src: it.img, on });
+      return all.concat({ src: it.img, on: on && !under }, { src: it.under, on: on && under });
+    }, []);
+    // the head always sits in front of collars; hats sit on top of the head
+    const nh = fronts.filter((l) => !hatSrc.has(l.src)), hats = fronts.filter((l) => hatSrc.has(l.src));
+    return backs.concat({ src: BODY, on: true }, nh, { src: HEAD, on: !deep }, { src: HEAD_DEEP, on: deep }, hats);
+  }
+  shown(worn) {
+    // a piece that has been taken off its hanger never shows
+    const w = {};
+    SLOTS.forEach(([k]) => { w[k] = worn[k] && this.has(worn[k]) ? worn[k] : null; });
+    return this.stack(w).filter((l) => l.on).map((l) => l.src);
+  }
+
+  railItem(id, i, at, list) {
+    const it = ITEMS[id], geo = GEO[it.geo], s = this.state;
+    const washing = this.dirty(id);
+    const on = i === at && !washing;
+    const wearing = s.worn[this.slotOf(id)] === id;
+    const label = '#' + this.num(id) + ' ' + this.name(id) + (washing ? ', in the laundry' : wearing ? ', wearing' : '');
+    return {
+      label, front: it.front, side: it.side, mid: it.mid, box: geo,
+      ...turn(on, geo.width),
+      enter: (0.05 + i * 0.06).toFixed(2),
+      z: on ? 10 : 1,
+      shift: at < 0 || i === at || this.dirty(list[at]) ? 0 : (i < at ? -60 : 60),
+      canDrag: washing ? 'false' : 'true',
+      dragStart: (e) => this.startDrag(e, id),
+      dragEnd: () => this.endDrag(),
+      pressed: wearing ? 'true' : 'false',
+      present: washing ? 0.14 : 1,
+      wash: washing ? 'grayscale(1)' : 'none',
+      shade: wearing ? GLOW : 'drop-shadow(3px 6px 5px rgba(0,0,0,0.16))',
+      frontShade: wearing ? GLOW : 'drop-shadow(0 12px 12px rgba(0,0,0,0.18))',
+      tag: washing ? '#' + this.num(id) + ' in wash' : '#' + this.num(id),
+      tagBg: wearing ? '#d6420e' : washing ? '#8a867f' : '#17181d', tagFg: '#ffffff',
+      tagBorder: wearing ? '#d6420e' : washing ? '#8a867f' : '#17181d',
+      down: (e) => { this.touch = e.pointerType === 'touch'; this.before = this.state.active; },
+      open: () => this.setState({ active: id }),
+      // on a phone the first tap turns the piece and the second puts it on
+      press: () => {
+        const firstTap = this.touch && this.before !== id;
+        this.touch = false;
+        if (firstTap && !this.dirty(id)) this.setState({ active: id });
+        else { this.setState({ active: id }); this.wear(id); }
+      }
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const hung = this.hung();
+    const go = (tab) => () => this.setState({ tab, message: '', moving: false, removing: null });
+    const tabs = [['closet', 'Closet'], ['planner', 'Planner'], ['hangers', 'Hangers'], ['laundry', 'Laundry' + (s.laundry.length ? ' (' + s.laundry.length + ')' : '')], ['add', 'Add a piece'], ['size', 'My size']]
+      .map(([id, label]) => ({ label, go: go(id), pressed: s.tab === id ? 'true' : 'false', bg: s.tab === id ? '#ffffff' : 'transparent', fg: s.tab === id ? '#14151a' : '#d8d5cf', border: s.tab === id ? '#ffffff' : 'transparent' }));
+
+    const rail = (title, slots, height) => {
+      const list = hung.filter((id) => slots.indexOf(this.slotOf(id)) >= 0);
+      const at = list.indexOf(s.active);
+      return {
+        title, height, width: Math.max(620, list.length * 100 + 160),
+        caption: at >= 0 ? this.name(list[at]) + (this.dirty(list[at]) ? ' · in the laundry' : s.worn[this.slotOf(list[at])] === list[at] ? ' · wearing' : '') : '',
+        items: list.map((id, i) => this.railItem(id, i, at, list))
+      };
+    };
+
+    const wp = warpFor(s.body), custom = !isDefaultBody(s.body), figs = {};
+    const dims = (w, h) => custom ? { w: +(640 * wp.maxS * wp.u * w / 640).toFixed(1), h: +(wp.H * w / 640).toFixed(1), imgs: 'none', cv: 'block' } : { w, h, imgs: 'block', cv: 'none' };
+    const reg = (key, w, srcs) => { figs[key] = { c0: w / 640, warp: wp, custom, animate: false, layers: srcs.map((src) => ({ src, a: 1 })) }; return srcs; };
+    const stk = this.stack(s.worn);
+    const layers = stk.map((l) => ({ src: l.src, opacity: l.on ? 1 : 0, lift: l.on ? 0 : -8 }));
+    ['main', 'size'].forEach((k) => { figs[k] = { c0: 270 / 640, warp: wp, custom, animate: true, layers: stk.map((l) => ({ src: l.src, a: l.on ? 1 : 0 })) }; });
+    const slots = SLOTS.map(([slot, label]) => {
+      const id = s.worn[slot];
+      const hangs = !!(id && s.hang[id]);
+      return { label, name: id ? (hangs ? '#' + this.num(id) + ' ' : '') + this.name(id) : 'Nothing on', empty: !id, canDrag: hangs ? 'true' : 'false', cursor: hangs ? 'grab' : 'default', dragStart: (e) => hangs && this.startDrag(e, id), dragEnd: () => this.endDrag() };
+    });
+    const stale = hung.filter((id) => (s.idle[id] || 0) >= 30 && !this.dirty(id) && s.worn[this.slotOf(id)] !== id)
+      .map((id) => ({ num: this.num(id), name: this.name(id), days: s.idle[id], wear: () => this.wear(id) }));
+
+    const idsOf = (o) => SLOTS.map(([slot]) => o[slot]).filter((id) => id && this.has(id));
+    const warn = (o) => {
+      const w = idsOf(o).filter((id) => this.dirty(id));
+      return w.length ? 'In the wash: ' + w.map((id) => '#' + this.num(id)).join(', ') : '';
+    };
+    const today = DAYS[(new Date().getDay() + 6) % 7];
+    const planned = s.outfits.find((o) => o.key === s.planning);
+    const week = DAYS.map((day) => {
+      const o = s.outfits.find((x) => x.key === s.plan[day]);
+      const action = planned ? 'Plan here' : o ? 'Clear day' : 'Free';
+      return {
+        title: day === today ? day + ' · today' : day,
+        border: day === today ? '#161616' : '#e5e1da',
+        layers: reg('day-' + day, 88, o ? this.shown(o) : []), fig: 'day-' + day,
+        name: o ? o.name : 'Nothing planned',
+        warning: o ? warn(o) : '',
+        action, idle: !planned && !o,
+        actionLabel: action + ', ' + day,
+        act: () => {
+          const plan = { ...s.plan };
+          if (planned) plan[day] = planned.key; else delete plan[day];
+          this.keep({ plan, planning: null, message: planned ? planned.name + ' is planned for ' + day + '.' : '' });
+        }
+      };
+    });
+    const compare = s.compare.filter((k) => s.outfits.some((o) => o.key === k));
+    const saved = s.outfits.map((o) => {
+      const picking = s.planning === o.key, chosen = compare.indexOf(o.key) >= 0;
+      return {
+        name: o.name, layers: reg('saved-' + o.key, 110, this.shown(o)), fig: 'saved-' + o.key, numbers: idsOf(o).filter((id) => s.hang[id]).map((id) => '#' + this.num(id)).join(' '), warning: warn(o),
+        border: picking || chosen ? '#d6420e' : '#e5e1da',
+        planText: picking ? 'Pick a day' : 'Plan', planBg: picking ? '#161616' : '#ffffff', planFg: picking ? '#ffffff' : '#161616',
+        compareText: chosen ? 'Comparing' : 'Compare',
+        plan: () => this.setState({ planning: picking ? null : o.key, message: picking ? '' : 'Now choose a day for ' + o.name + '.' }),
+        wear: () => {
+          const worn = { ...NOTHING };
+          idsOf(o).filter((id) => !this.dirty(id)).forEach((id) => { worn[this.slotOf(id)] = id; });
+          this.keep({ worn, tab: 'closet', message: warn(o) || 'Trying on ' + o.name + '.' });
+        },
+        compare: () => this.setState({ compare: chosen ? compare.filter((k) => k !== o.key) : compare.concat(o.key).slice(-2), message: !chosen && !compare.length ? 'Choose one more to compare.' : '' }),
+        remove: () => {
+          const plan = {};
+          Object.keys(s.plan).forEach((d) => { if (s.plan[d] !== o.key) plan[d] = s.plan[d]; });
+          this.keep({ outfits: s.outfits.filter((x) => x.key !== o.key), plan, planning: null, message: 'Deleted ' + o.name + '.' });
+        }
+      };
+    });
+    const pair = compare.map((k) => s.outfits.find((o) => o.key === k)).map((o) => ({ name: o.name, layers: reg('cmp-' + o.key, 176, this.shown(o)), fig: 'cmp-' + o.key }));
+
+    const at = {};
+    hung.forEach((id) => { at[s.hang[id]] = id; });
+    const spotName = (n) => (s.spots[n] || '').trim();
+    const cur = s.spot ? at[s.spot] : null;
+    const tiles = [];
+    for (let n = 1; n <= 50; n++) {
+      const id = at[n];
+      const washing = id && this.dirty(id);
+      tiles.push({
+        num: n, head: n + (spotName(n) ? ' · ' + spotName(n) : ''), filled: !!id, img: id ? ITEMS[id].front : '', fade: washing ? 0.2 : 1,
+        note: id ? this.name(id) : 'Empty', status: washing ? 'In the wash' : '',
+        label: 'Hanger ' + n + (spotName(n) ? ', ' + spotName(n) : '') + (id ? ', ' + this.name(id) + (washing ? ', in the laundry' : '') : ', empty'),
+        border: s.spot === n ? '#d6420e' : id ? '#d0d0d0' : '#ece8e1',
+        bg: id ? '#ffffff' : '#fbfaf8',
+        pick: () => {
+          if (s.moving && cur) {
+            const hang = { ...s.hang }, from = hang[cur];
+            if (n === from) { this.setState({ moving: false, message: '' }); return; }
+            if (id) hang[id] = from;
+            hang[cur] = n;
+            this.keep({ hang, spot: n, moving: false, message: this.name(cur) + ' now lives on #' + n + (id ? ', and ' + this.name(id) + ' moved to #' + from : '') + '.' });
+          } else this.setState({ spot: n, removing: null, moving: false, message: '' });
+        }
+      });
+    }
+    const p = cur;
+    const spot = s.spot ? { num: s.spot, name: s.spots[s.spot] || '', note: at[s.spot] ? '' : 'This hanger is free.', rename: (e) => this.keep({ spots: { ...this.state.spots, [s.spot]: e.target.value } }) } : { num: '', name: '', note: '' };
+    const picked = p ? {
+      name: this.rawName(p), shownName: this.name(p), num: this.num(p), front: ITEMS[p].front,
+      facts: (this.colour(p) ? this.colour(p) + ', ' : '') + LAYER_NAMES[this.slotOf(p)].toLowerCase(),
+      history: (this.dirty(p) ? 'In the laundry, still on this hanger. ' : '') + 'Last worn ' + (s.idle[p] ? s.idle[p] + ' days ago' : 'today') + '.',
+      rename: (e) => this.keep({ names: { ...this.state.names, [p]: e.target.value } }),
+      wear: () => { if (this.dirty(p)) { this.wear(p); return; } this.keep({ worn: { ...s.worn, [this.slotOf(p)]: p }, tab: 'closet', message: '' }); },
+      move: () => this.setState({ moving: !s.moving, message: s.moving ? '' : 'Choose the new hanger for ' + this.name(p) + '.' }),
+      moveText: s.moving ? 'Cancel move' : 'Move to another hanger',
+      laundry: () => this.dirty(p) ? this.fromWash(p) : this.toWash(p),
+      laundryText: this.dirty(p) ? 'Back in the closet' : 'Send to laundry',
+      remove: () => {
+        if (s.removing !== p) { this.setState({ removing: p, message: 'Press again to take ' + this.name(p) + ' off hanger #' + this.num(p) + ' for good.' }); return; }
+        const hang = { ...s.hang }, worn = { ...s.worn };
+        const label = this.name(p), n = hang[p];
+        delete hang[p];
+        if (worn[this.slotOf(p)] === p) worn[this.slotOf(p)] = null;
+        this.keep({ hang, worn, laundry: s.laundry.filter((x) => x !== p), removing: null, moving: false, message: label + ' is out of your closet. Hanger #' + n + ' is free.' });
+      },
+      removeText: s.removing === p ? 'Press again to remove' : 'Remove from closet'
+    } : { name: '', shownName: '', num: '', front: '', facts: '', history: '', moveText: '', laundryText: '', removeText: '' };
+
+    const washing = s.laundry.filter((id) => s.hang[id]).map((id) => ({ name: this.name(id), num: this.num(id), spot: (s.spots[s.hang[id]] || '').trim(), front: ITEMS[id].front, back: () => this.fromWash(id) }));
+
+    const has = !!s.hang[SAMPLE];
+    this.figs = figs;
+    return {
+      tabs, message: s.message, hasMessage: !!s.message,
+      bm: dims(270, 614), bd: dims(88, 200), bs: dims(110, 250), bc: dims(176, 400),
+      isSize: s.tab === 'size',
+      sliders: SLIDERS.map(([id, label, min, max]) => ({ label, min, max, value: s.body[id], text: s.body[id] + (id === 'cm' ? ' cm' : '%'), set: (e) => this.keep({ body: { ...this.state.body, [id]: Number(e.target.value) } }) })),
+      sizeReset: () => this.keep({ body: { ...BODY_DEFAULT }, message: 'Back to the standard mannequin.' }),
+      basket: {
+        border: s.over ? '#d6420e' : '#bbbbbb', bg: s.over ? '#fff0e8' : '#fbfaf8',
+        text: 'Drag a piece here to wash it. ' + (s.laundry.length ? s.laundry.length + ' in the wash.' : 'Nothing in the wash.'),
+        over: (e) => { if (!this.dragId) return; e.preventDefault(); if (!this.state.over) this.setState({ over: true }); },
+        leave: () => { if (this.state.over) this.setState({ over: false }); },
+        drop: (e) => { e.preventDefault(); const id = this.dragId; this.dragId = null; this.setState({ over: false }); if (id && this.state.hang[id] && !this.dirty(id)) this.toWash(id); }
+      },
+      isCloset: s.tab === 'closet', isPlanner: s.tab === 'planner', isHangers: s.tab === 'hangers', isLaundry: s.tab === 'laundry', isAdd: s.tab === 'add',
+      rails: [rail('Tops and jackets', ['top', 'outer'], 310), rail('Bottoms', ['bottom'], 384)],
+      leave: () => this.setState({ active: null }),
+      stale, hasStale: stale.length > 0,
+      weathers: [['cold', 'Cold'], ['mild', 'Mild'], ['warm', 'Warm']].map(([id, label]) => ({ label, pressed: s.weather === id ? 'true' : 'false', border: s.weather === id ? '#161616' : '#d0d0d0', bg: s.weather === id ? '#ececee' : '#ffffff', pick: () => this.setState({ weather: id, turnNo: 0 }) })),
+      suggest: () => this.suggest(),
+      shuffle: () => this.shuffle(),
+      layers,
+      outfitLabel: 'Mannequin wearing ' + (slots.filter((x) => !x.empty).map((x) => x.name).join(', ') || 'nothing'),
+      slots,
+      draft: s.draft, setDraft: (e) => this.setState({ draft: e.target.value }),
+      save: () => this.save(), wore: () => this.wore(),
+      clear: () => this.keep({ worn: { ...NOTHING }, message: '' }),
+      week, saved, noOutfits: !s.outfits.length,
+      planHint: planned ? 'Choose a day for ' + planned.name + '.' : 'Press Plan on a saved outfit, then choose a day.',
+      comparing: pair.length === 2, pair,
+      share: () => this.setState({ message: 'Sharing is not connected in this preview.' }),
+      tiles, hangerCount: hung.length + ' in use, ' + (50 - hung.length) + ' free.',
+      noSpot: !s.spot, hasSpot: !!s.spot, spot, hasPick: !!p, picked,
+      shelves: [['hat', 'Hats'], ['shoes', 'Shoes']].map(([slot, title]) => ({ title, items: Object.keys(ITEMS).filter((id) => ITEMS[id].acc && this.slotOf(id) === slot).map((id) => { const wearing = s.worn[slot] === id; return { label: this.name(id) + (wearing ? ', wearing' : ''), name: this.name(id), front: ITEMS[id].front, pressed: wearing ? 'true' : 'false', border: wearing ? '#d6420e' : '#e5e1da', shade: wearing ? GLOW : 'drop-shadow(0 6px 6px rgba(0,0,0,0.18))', tagBg: wearing ? '#d6420e' : '#17181d', tagFg: '#ffffff', tagBorder: wearing ? '#d6420e' : '#17181d', press: () => this.wear(id) }; }) })),
+      washing, noLaundry: !washing.length, hasLaundry: washing.length > 0,
+      laundryTitle: washing.length ? 'Missing from the closet: ' + washing.map((w) => '#' + w.num).join(', ') : 'Nothing is missing',
+      allClean: () => this.keep({ laundry: [], message: 'Everything is back on its hanger.' }),
+      canAdd: !has, added: has, noPhoto: !s.photo, hasPhoto: s.photo,
+      samplePhoto: ITEMS[SAMPLE].front,
+      usePhoto: () => this.setState({ photo: true, addNum: String(Array.from({ length: 50 }, (x, i) => i + 1).find((n) => !at[n]) || '') }),
+      addType: s.addType, setAddType: (e) => this.setState({ addType: e.target.value }),
+      addColour: s.addColour, setAddColour: (e) => this.setState({ addColour: e.target.value }),
+      addName: s.addName, setAddName: (e) => this.setState({ addName: e.target.value }),
+      addNum: s.addNum, setAddNum: (e) => this.setState({ addNum: e.target.value }),
+      addPiece: () => {
+        const n = Number(s.addNum);
+        if (!Number.isInteger(n) || n < 1 || n > 50) { this.setState({ message: 'Choose a hanger from 1 to 50.' }); return; }
+        if (at[n]) { this.setState({ message: 'Hanger ' + n + ' already holds ' + this.name(at[n]) + '.' }); return; }
+        this.keep({ hang: { ...s.hang, [SAMPLE]: n }, slots: { ...s.slots, [SAMPLE]: s.addType === 'outer' ? 'outer' : 'top' }, colours: { ...s.colours, [SAMPLE]: s.addColour }, names: { ...s.names, [SAMPLE]: s.addName.trim() || ITEMS[SAMPLE].name }, idle: { ...s.idle, [SAMPLE]: 0 }, tab: 'closet', photo: false, message: 'Hung on #' + n + '.' });
+      },
+      reset: () => {
+        try { localStorage.removeItem(KEY); } catch (e) { /* nothing kept */ }
+        this.setState({ ...seed(), active: null, message: 'Preview reset.', draft: '', planning: null, compare: [], spot: null, moving: false, photo: false, turnNo: 0, over: false, removing: null });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
